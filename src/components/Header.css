@@ -1,0 +1,689 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+/* ==========================================================
+   HEADER TOKENS
+========================================================== */
+
+.main-header {
+    --et-bg: #2c382c;
+    --et-copper: #b9803f;
+    --et-copper-dark: #8a4a1c;
+    --et-hover: #e3b27a;
+
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+
+    width: 100%;
+    background: var(--et-bg) !important;
+
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+
+/* ==========================================================
+   HEADER CONTAINER
+========================================================== */
+
+.main-header .container {
+    max-width: 1425px;
+    padding-left: 60px;
+    padding-right: 60px;
+}
+
+.main-header .navbar {
+    min-height: 97px;
+    padding: 0;
+}
+
+
+/* ==========================================================
+   LOGO
+========================================================== */
+
+.main-header .navbar-brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+.main-header .navbar-brand img {
+    display: block;
+    width: 84px;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* ==========================================================
+   NAVIGATION LINKS
+========================================================== */
+
+.main-header .navbar-nav {
+    --bs-navbar-nav-link-padding-x: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 33px;
+}
+
+.main-header .navbar .navbar-nav .nav-link {
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    padding: 8px 0;
+    white-space: nowrap;
+
+    transition: color 0.25s ease;
+}
+
+.main-header .navbar .navbar-nav .nav-link:hover,
+.main-header .navbar .navbar-nav .nav-link:focus,
+.main-header .navbar .navbar-nav .nav-link.show,
+.main-header .navbar .navbar-nav .nav-link.active {
+    color: var(--et-hover);
+}
+
+
+/* ==========================================================
+   KEYBOARD FOCUS
+========================================================== */
+
+.main-header .nav-link:focus-visible,
+.main-header .dropdown-item:focus-visible,
+.main-header .phone-btn:focus-visible,
+.main-header .header-search input:focus-visible,
+.main-header .mobile-search-form input:focus-visible {
+    outline: 2px solid var(--et-hover);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   DROPDOWN CARET
+========================================================== */
+
+.main-header .dropdown-toggle::after {
+    margin-left: 8px;
+    vertical-align: middle;
+
+    border-top: 5px solid;
+    border-right: 4px solid transparent;
+    border-left: 4px solid transparent;
+    border-bottom: 0;
+}
+
+
+/* ==========================================================
+   DROPDOWN MENU
+========================================================== */
+
+.main-header .dropdown-menu {
+    background: var(--et-bg);
+
+    border: 1px solid var(--et-copper);
+    border-radius: 10px;
+
+    padding: 8px 0;
+    margin-top: 10px;
+
+    min-width: 200px;
+
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.main-header .dropdown-item {
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    padding: 9px 20px;
+
+    transition: all 0.25s ease;
+}
+
+.main-header .dropdown-item:hover,
+.main-header .dropdown-item:focus {
+    background: rgba(185, 128, 63, 0.2);
+    color: var(--et-hover);
+}
+
+
+/* ==========================================================
+   DESKTOP SEARCH
+========================================================== */
+
+.main-header .header-search {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.main-header .desktop-search {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 170px;
+    height: 40px;
+
+    background: #ffffff;
+    border-radius: 999px;
+
+    padding: 0 14px 0 16px;
+    margin: 0 20px 0 0;
+}
+
+.main-header .desktop-search input,
+.main-header .mobile-search-form input {
+    flex: 1;
+    min-width: 0;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    color: #333333;
+}
+
+.main-header .desktop-search input::placeholder,
+.main-header .mobile-search-form input::placeholder {
+    color: #666666;
+    opacity: 1;
+}
+
+.main-header .desktop-search button,
+.main-header .mobile-search-form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: none;
+    border: 0;
+
+    padding: 0;
+
+    color: var(--et-copper-dark);
+    cursor: pointer;
+}
+
+
+/* ==========================================================
+   PHONE BUTTON
+========================================================== */
+
+.main-header .phone-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    height: 46px;
+    padding: 0 24px;
+
+    border: 2px solid var(--et-copper);
+    border-radius: 999px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: all 0.3s ease;
+}
+
+.main-header .phone-btn:hover {
+    background: rgba(185, 128, 63, 0.2);
+    border-color: var(--et-hover);
+    color: #ffffff;
+}
+
+.main-header .phone-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+
+/* ==========================================================
+   LIVE SEARCH DROPDOWN
+========================================================== */
+
+.main-header .search-dropdown {
+    display: none;
+
+    position: absolute;
+
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+
+    max-height: 320px;
+    overflow-y: auto;
+
+    z-index: 10000;
+    text-align: left;
+}
+
+.main-header .search-dropdown.active {
+    display: block;
+}
+
+.main-header .search-dropdown-loading,
+.main-header .search-dropdown-empty {
+    padding: 12px 16px;
+
+    font-size: 13px;
+    color: #666666;
+}
+
+.main-header .search-dropdown-item {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 14px;
+
+    color: #222222;
+    font-size: 13px;
+
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+}
+
+.main-header .search-dropdown-item:hover {
+    background: #f6f1ea;
+}
+
+.main-header .search-dropdown-item img {
+    width: 44px;
+    height: 44px;
+
+    object-fit: cover;
+    border-radius: 6px;
+
+    flex-shrink: 0;
+}
+
+
+/* Desktop dropdown width */
+
+.main-header .desktop-search .search-dropdown {
+    left: auto;
+    right: 0;
+    width: 320px;
+}
+
+
+/* ==========================================================
+   MOBILE HEADER ACTIONS
+========================================================== */
+
+.main-header .mobile-header-actions {
+    display: none;
+    align-items: center;
+    gap: 10px;
+}
+
+.main-header .mobile-search-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: none;
+    border: 0;
+
+    padding: 6px;
+
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.main-header .navbar-toggler {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 6px 10px;
+}
+
+.main-header .navbar-toggler:focus {
+    box-shadow: 0 0 0 2px var(--et-hover);
+}
+
+.main-header .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23fff' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+
+/* ==========================================================
+   MOBILE SEARCH
+========================================================== */
+
+.main-header .mobile-search-wrapper {
+    display: none;
+    opacity: 0;
+
+    transform: translateY(-6px);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+.main-header .mobile-search-wrapper.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.main-header .mobile-search-wrapper {
+    padding-bottom: 14px;
+}
+
+.main-header .mobile-search-form {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    height: 42px;
+
+    background: #ffffff;
+    border-radius: 999px;
+
+    padding: 0 16px;
+}
+
+
+/* ==========================================================
+   DESKTOP RESPONSIVE
+========================================================== */
+
+@media (min-width: 1200px) {
+
+    .main-header .navbar-collapse {
+        display: flex !important;
+        align-items: center;
+    }
+
+    .main-header .navbar-nav.mx-auto {
+        margin-left: 64px !important;
+        margin-right: auto !important;
+    }
+
+}
+
+
+/* ==========================================================
+   TABLET AND MOBILE NAVIGATION
+========================================================== */
+
+@media (max-width: 1199.98px) {
+
+    .main-header .container {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .main-header .navbar {
+        min-height: 80px;
+        justify-content: space-between;
+    }
+
+    .main-header .navbar-brand img {
+        width: 75px;
+    }
+
+    .main-header .navbar-nav {
+        gap: 20px;
+    }
+
+    .main-header .desktop-search {
+        width: 145px;
+        margin-right: 12px;
+    }
+
+    .main-header .phone-btn {
+        padding: 0 15px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* ==========================================================
+   MOBILE BREAKPOINT
+========================================================== */
+
+@media (max-width: 991.98px) {
+
+    .main-header .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    /* Header row remains fixed in position */
+
+    .main-header .navbar {
+        position: relative;
+
+        min-height: 80px;
+
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .main-header .navbar-brand {
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .main-header .navbar-brand img {
+        width: 72px;
+    }
+
+    /* Search and hamburger */
+
+    .main-header .mobile-header-actions {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    /* Navigation panel */
+
+    .main-header .navbar-collapse {
+        position: absolute !important;
+
+        top: 100%;
+        left: -20px;
+        right: -20px;
+
+        width: auto !important;
+
+        z-index: 9998;
+
+        padding: 15px 25px 22px;
+        margin: 0;
+
+        background: var(--et-bg);
+
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Smooth opening and closing */
+
+    .main-header .navbar-collapse.collapsing {
+        position: absolute !important;
+
+        top: 100%;
+        left: -20px;
+        right: -20px;
+
+        width: auto !important;
+
+        height: 0;
+        overflow: hidden;
+
+        transition: height 0.4s ease;
+    }
+
+    .main-header .navbar-collapse.collapse.show {
+        display: block;
+    }
+
+    /* Navigation links */
+
+    .main-header .navbar-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 4px;
+
+        width: 100%;
+        margin: 0 0 16px;
+    }
+
+    .main-header .navbar .navbar-nav .nav-link {
+        padding: 9px 0;
+        font-size: 14px;
+    }
+
+    /* Hide desktop search */
+
+    .main-header .desktop-search {
+        display: none;
+    }
+
+    /* Mobile dropdown */
+
+    .main-header .dropdown-menu {
+        position: static !important;
+
+        background: transparent;
+
+        border: 0;
+        box-shadow: none;
+
+        margin-top: 4px;
+        padding: 4px 0 4px 15px;
+    }
+
+    .main-header .dropdown-item {
+        padding: 8px 12px;
+    }
+
+    /* Phone button */
+
+    .main-header .phone-btn {
+        display: flex;
+
+        width: 100%;
+        height: 44px;
+    }
+
+    /* Mobile search */
+
+    .main-header .mobile-search-wrapper {
+        display: none;
+    }
+
+    .main-header .mobile-search-wrapper.active {
+        display: block;
+    }
+
+}
+
+
+/* ==========================================================
+   SMALL MOBILE
+========================================================== */
+
+@media (max-width: 480px) {
+
+    .main-header .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .main-header .navbar {
+        min-height: 72px;
+        flex-wrap: nowrap;
+    }
+
+    .main-header .navbar-brand img {
+        width: 65px;
+    }
+
+    /* Keep logo and toggle stationary */
+
+    .main-header .navbar-collapse,
+    .main-header .navbar-collapse.collapsing {
+        left: -15px;
+        right: -15px;
+    }
+
+    .main-header .navbar-collapse {
+        padding: 14px 20px 20px;
+    }
+
+    .main-header .mobile-header-actions {
+        gap: 7px;
+    }
+
+    .main-header .navbar-toggler {
+        padding: 5px 8px;
+    }
+
+    .main-header .mobile-search-toggle {
+        padding: 5px;
+    }
+
+    .main-header .phone-btn {
+        font-size: 13px;
+    }
+
+}
+
+
+/* ==========================================================
+   LARGE DESKTOP MOBILE SEARCH SAFETY
+========================================================== */
+
+@media (min-width: 992px) {
+
+    .main-header .mobile-search-wrapper {
+        display: none !important;
+    }
+
+}

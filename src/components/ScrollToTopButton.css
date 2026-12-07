@@ -1,0 +1,100 @@
+
+/* =====================================================
+   BACK TO TOP BUTTON
+===================================================== */
+
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #75421f;
+    color: #ffffff;
+
+    border: 1px solid #b9803f;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    z-index: 9998;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(15px);
+
+    box-shadow: 0 5px 15px rgba(67, 42, 29, 0.25);
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease,
+        transform 0.35s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Show button */
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* Hover effect */
+
+.back-to-top:hover {
+    background: #b9803f;
+    color: #ffffff;
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px rgba(67, 42, 29, 0.30);
+}
+
+/* Click effect */
+
+.back-to-top:active {
+    transform: scale(0.92);
+}
+
+/* Focus accessibility */
+
+.back-to-top:focus-visible {
+    outline: 3px solid #e3b27a;
+    outline-offset: 4px;
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+    .back-to-top {
+        width: 42px;
+        height: 42px;
+
+        right: 16px;
+        bottom: 18px;
+    }
+
+    .back-to-top svg {
+        width: 19px;
+        height: 19px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .back-to-top {
+        transition: none;
+    }
+}

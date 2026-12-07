@@ -1,0 +1,69 @@
+
+/* =========================================
+   MOBILE STICKY FOOTER
+========================================= */
+
+.mobile-sticky-footer {
+    display: none;
+}
+
+/* Show only on mobile and tablet */
+
+@media (max-width: 767px) {
+
+    .mobile-sticky-footer {
+        display: flex;
+        position: fixed;
+
+        left: 0;
+        bottom: 0;
+
+        width: 100%;
+        min-height: 48px;
+
+        align-items: center;
+        justify-content: center;
+
+        padding: 5px 15px;
+
+        background: #2c382c;
+
+        z-index: 10000;
+
+        box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .mobile-sticky-call {
+        width: 100%;
+        max-width: 420px;
+        min-height: 32px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        background: #b9803f;
+        color: #ffffff;
+
+        border-radius: 30px;
+
+        text-decoration: none;
+
+        font-size: 13px;
+        font-weight: 600;
+
+        transition: background 0.3s ease;
+    }
+
+    .mobile-sticky-call:hover {
+        background: #a66d32;
+        color: #ffffff;
+    }
+
+    /* Prevent content from being hidden behind sticky bar */
+
+    body {
+        padding-bottom: 48px;
+    }
+}

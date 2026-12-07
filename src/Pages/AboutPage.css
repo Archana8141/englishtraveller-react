@@ -1,0 +1,1508 @@
+
+/* =====================================================
+   ABOUT PAGE - COMMON STYLES
+===================================================== */
+
+.about-page {
+    width: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    font-family: "Poppins", sans-serif;
+    color: #432a1d;
+}
+
+.about-page * {
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   SECTION 1 - ABOUT BANNER
+===================================================== */
+
+.about-banner {
+    width: 100%;
+    height: 208px;
+    position: relative;
+
+    background-image:
+        linear-gradient(
+            rgb(88 54 36 / 88%),
+            rgb(88 54 36 / 88%)
+        ),
+        url("/images/et_about_us_bg_img (2).webp");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.about-banner-overlay {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.about-banner-content {
+    width: 100%;
+    padding: 15px;
+}
+
+.about-banner-content h1 {
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 5px;
+}
+
+.about-banner-content h1 span {
+    color: #d69a43;
+}
+
+.about-banner-content p {
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 18px;
+    margin: 0 auto 17px;
+}
+
+.about-breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.about-breadcrumb a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.about-breadcrumb a:hover {
+    color: #d69a43;
+}
+
+.about-breadcrumb span {
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   SECTION 2 - ABOUT INTRODUCTION
+===================================================== */
+
+.about-content-section {
+    width: 100%;
+    background: #ffffff;
+    padding: 25px 0;
+}
+
+.about-content-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 25px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+
+/* LEFT TEXT */
+
+.about-text-content {
+    width: 100%;
+}
+
+.about-text-content h2 {
+    color: #75421f;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 10px 0 20px;
+}
+
+.about-text-content p {
+    color: #38312c;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 23px;
+    margin: 0 0 16px;
+    text-align: left;
+}
+
+
+/* RIGHT IMAGE */
+
+.about-image-content {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-image-content img {
+    width: 100%;
+    max-width: 470px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* =====================================================
+   SECTION 3 - WHO WE ARE / OUR MISSION
+===================================================== */
+
+.about-info-section {
+    width: 100%;
+    background: #faf7f3;
+    padding: 27px 20px 29px;
+}
+
+.about-info-container {
+    max-width: 1170px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+
+/* INFO CARDS */
+
+.about-info-card {
+    position: relative;
+    background: #ffffff;
+
+    border: 1px solid #dfc5b2;
+    border-radius: 11px;
+
+    padding: 20px 20px 22px;
+
+    min-height: 220px;
+
+    box-shadow: 0 4px 12px rgba(80, 48, 28, 0.04);
+
+    transition: all 0.35s ease;
+    overflow: hidden;
+}
+
+.about-info-card:first-child {
+    border-color: #a35b2d;
+    box-shadow: 0 5px 13px rgba(99, 54, 27, 0.10);
+}
+
+.about-info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(99, 54, 27, 0.10);
+}
+
+
+/* CARD HEADING */
+
+.about-info-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.about-info-icon {
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #75421f;
+    color: #ffffff;
+
+    font-size: 17px;
+}
+
+.about-info-heading h3 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #75421f;
+    margin: 0;
+}
+
+
+/* CARD PARAGRAPHS */
+
+.about-info-text p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: #38312c;
+
+    margin: 0 0 9px;
+    text-align: left;
+}
+
+
+/* CARD BOTTOM DECORATION */
+
+.about-card-decoration {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    width: 58px;
+    height: 5px;
+
+    background: linear-gradient(
+        110deg,
+        #e9cbb1 0%,
+        #e9cbb1 35%,
+        #b77b53 35%,
+        #b77b53 70%,
+        #75421f 70%
+    );
+
+    border-radius: 8px 0 0 0;
+}
+
+
+/* =====================================================
+   SECTION 4 - MAKE YOUR JOURNEY HASSLE-FREE
+===================================================== */
+
+.about-journey-section {
+    width: 100%;
+    background: #fff8ef;
+    padding: 25px 20px 30px;
+}
+
+.about-journey-container {
+    max-width: 1170px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+
+    align-items: center;
+    gap: 40px;
+}
+
+
+/* =====================================================
+   LEFT JOURNEY IMAGE
+===================================================== */
+
+.about-journey-image {
+    position: relative;
+
+    width: 100%;
+    max-width: 470px;
+
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-journey-image img {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    aspect-ratio: 1 / 0.94;
+
+    object-fit: cover;
+
+    border-radius: 13px;
+    border: 1px solid #e1c4aa;
+
+    box-shadow: 0 8px 18px rgba(75, 45, 27, 0.14);
+
+    transition: transform 0.4s ease;
+}
+
+.about-journey-image:hover img {
+    transform: scale(1.015);
+}
+
+
+/* IMAGE BACK SHAPE */
+
+.about-image-back-shape {
+    position: absolute;
+
+    width: 88%;
+    height: 88%;
+
+    left: -10px;
+    bottom: -7px;
+
+    background: #75421f;
+
+    border-radius: 15px 45px 20px 40px;
+
+    transform: rotate(-5deg);
+    z-index: 1;
+}
+
+
+/* =====================================================
+   RIGHT JOURNEY CONTENT
+===================================================== */
+
+.about-journey-content {
+    width: 100%;
+}
+
+
+/* WHAT WE OFFER LABEL */
+
+.about-section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 9px;
+}
+
+.about-section-label span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #75421f;
+    color: #ffffff;
+
+    padding: 7px 15px;
+
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+
+    white-space: nowrap;
+}
+
+.about-section-label div {
+    height: 1px;
+    background: #b77b53;
+    flex: 1;
+}
+
+
+/* JOURNEY HEADING */
+
+.about-journey-content h2 {
+    color: #75421f;
+
+    font-size: 34px;
+    font-weight: 700;
+
+    line-height: 1.25;
+
+    margin: 0 0 10px;
+}
+
+.about-heading-underline {
+    width: 36px;
+    height: 2px;
+
+    background: #a65d2f;
+
+    margin-bottom: 13px;
+}
+
+
+/* JOURNEY DESCRIPTION */
+
+.about-journey-content > p {
+    color: #26364a;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.85;
+
+    margin: 0 0 11px;
+
+    text-align: left;
+}
+
+.highlight-text {
+    color: #172b43; /* EnglishTraveller copper */
+}
+
+
+/* =====================================================
+   FEATURE CARDS
+===================================================== */
+
+.about-features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.about-feature-card {
+    min-height: 43px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 7px 8px;
+
+    background: #fffdfb;
+
+    border: 1px solid #dfc2a9;
+    border-radius: 10px;
+
+    transition: all 0.3s ease;
+}
+
+
+/* FEATURE HOVER */
+
+.about-feature-card:hover {
+    background: #75421f;
+    border-color: #75421f;
+    transform: translateY(-3px);
+}
+
+.about-feature-card:hover .about-feature-icon {
+    background: #ffffff;
+    color: #75421f;
+}
+
+.about-feature-card:hover h4,
+.about-feature-card:hover span {
+    color: #ffffff;
+}
+
+
+/* FEATURE ICON */
+
+.about-feature-icon {
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #75421f;
+    color: #ffffff;
+
+    font-size: 14px;
+
+    transition: all 0.3s ease;
+}
+
+
+/* FEATURE TEXT */
+
+.about-feature-text {
+    min-width: 0;
+}
+
+.about-feature-text h4 {
+    font-size: 15px;
+    font-weight: 700;
+
+    color: #172b43;
+
+    margin: 0 0 2px;
+
+    white-space: nowrap;
+}
+
+.about-feature-text span {
+    display: block;
+
+    font-size: 10px;
+
+    color: #26364a;
+
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+   START JOURNEY BUTTON
+===================================================== */
+
+.about-journey-bottom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 14px;
+}
+
+.about-journey-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+
+    background: #75421f;
+    color: #ffffff;
+
+    padding: 10px 17px;
+
+    border-radius: 30px;
+
+    text-decoration: none;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    box-shadow: 0 4px 10px rgba(87, 48, 25, 0.15);
+
+    transition: all 0.3s ease;
+}
+
+.about-journey-btn span {
+    font-size: 16px;
+    line-height: 12px;
+}
+
+.about-journey-btn:hover {
+    background: #a45c2d;
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 14px rgba(87, 48, 25, 0.2);
+}
+
+.about-journey-line {
+    height: 1px;
+    flex: 1;
+
+    background: #c18a61;
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVE - 991px
+===================================================== */
+
+@media (max-width: 991px) {
+
+    .about-content-container {
+        gap: 25px;
+        padding: 0 30px;
+    }
+
+    .about-text-content h2 {
+        font-size: 29px;
+    }
+
+    .about-text-content p {
+        font-size: 13px;
+        line-height: 22px;
+    }
+
+    .about-image-content img {
+        max-width: 420px;
+    }
+
+    .about-info-container {
+        gap: 15px;
+    }
+
+    .about-info-card {
+        padding: 18px;
+    }
+
+    .about-journey-container {
+        gap: 25px;
+        grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .about-journey-content h2 {
+        font-size: 27px;
+    }
+
+    .about-features-grid {
+        gap: 7px;
+    }
+
+    .about-feature-card {
+        padding: 6px;
+        gap: 5px;
+    }
+
+    .about-feature-text h4 {
+        font-size: 8px;
+    }
+
+    .about-feature-text span {
+        font-size: 7px;
+    }
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE - 767px
+===================================================== */
+
+@media (max-width: 767px) {
+
+    /* BANNER */
+
+    .about-banner {
+        height: 200px;
+    }
+
+    .about-banner-content h1 {
+        font-size: 30px;
+    }
+
+    .about-banner-content p {
+        font-size: 11px;
+    }
+
+    .desktop-break {
+        display: none;
+    }
+
+
+    /* INTRODUCTION */
+
+    .about-content-section {
+        padding: 30px 0;
+    }
+
+    .about-content-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 22px;
+    }
+
+    .about-text-content h2 {
+        font-size: 28px;
+        line-height: 1.3;
+        margin: 0 0 18px;
+    }
+
+    .about-text-content p {
+        font-size: 13px;
+        line-height: 23px;
+        margin-bottom: 15px;
+    }
+
+    .about-image-content {
+        margin-top: 5px;
+    }
+
+    .about-image-content img {
+        max-width: 450px;
+        width: 100%;
+    }
+
+
+    /* WHO WE ARE / MISSION */
+
+    .about-info-section {
+        padding: 25px 17px;
+    }
+
+    .about-info-container {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .about-info-card {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .about-info-heading h3 {
+        font-size: 16px;
+    }
+
+    .about-info-text p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+
+    /* JOURNEY SECTION */
+
+    .about-journey-section {
+        padding: 30px 18px;
+    }
+
+    .about-journey-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-journey-image {
+        max-width: 420px;
+        width: 95%;
+    }
+
+    .about-journey-content h2 {
+        font-size: 28px;
+    }
+
+    .about-journey-content > p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+
+    /* FEATURES */
+
+    .about-features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .about-feature-card {
+        min-height: 52px;
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .about-feature-text h4 {
+        font-size: 10px;
+    }
+
+    .about-feature-text span {
+        font-size: 8px;
+    }
+
+    .about-journey-btn {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE - 480px
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .about-banner {
+        height: 185px;
+    }
+
+    .about-banner-content h1 {
+        font-size: 27px;
+    }
+
+    .about-breadcrumb {
+        font-size: 12px;
+        gap: 12px;
+    }
+
+    .about-content-container {
+        padding: 0 18px;
+    }
+
+    .about-text-content h2 {
+        font-size: 25px;
+    }
+
+    .about-text-content p {
+        font-size: 12px;
+        line-height: 22px;
+    }
+
+    .about-info-card {
+        padding: 16px;
+    }
+
+    .about-journey-content h2 {
+        font-size: 25px;
+    }
+
+}
+
+
+/* =====================================================
+   EXTRA SMALL MOBILE - 380px
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .about-info-card {
+        padding: 16px;
+    }
+
+    .about-features-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+    }
+
+    .about-feature-card {
+        gap: 5px;
+        padding: 6px;
+    }
+
+    .about-feature-icon {
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+    }
+
+    .about-feature-text h4 {
+        font-size: 9px;
+    }
+
+    .about-feature-text span {
+        font-size: 7px;
+    }
+
+}
+
+
+/* =====================================================
+   WHY CHOOSE ENGLISH TRAVELER SECTION
+===================================================== */
+
+.why-choose-section {
+    width: 100%;
+    background: #faf7f2;
+    padding: 35px 20px 25px;
+    overflow: hidden;
+}
+
+.why-choose-container {
+    max-width: 1170px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   SECTION HEADING
+===================================================== */
+
+.why-choose-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.why-choose-heading h2 {
+    color: #75421f;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 5px;
+}
+
+.why-choose-heading p {
+    color: #2E3A2E;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* =====================================================
+   TIMELINE MAIN CONTAINER
+===================================================== */
+
+.why-choose-timeline {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   CONNECTING DOTTED LINE
+===================================================== */
+
+.why-choose-connector {
+    position: absolute;
+    top: 204px;
+    left: 0;
+    width: 100%;
+    height: 68%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+}
+
+
+/* =====================================================
+   COMMON ROW DESIGN - DESKTOP
+===================================================== */
+
+.why-choose-row {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: 185px;
+    width: 100%;
+}
+
+
+/* =====================================================
+   IMAGE DESIGN
+===================================================== */
+
+.why-choose-image {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.why-choose-image img {
+    display: block;
+    height: 252px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.why-choose-image img:hover {
+    transform: scale(1.025);
+    box-shadow: 0 7px 18px rgba(69, 47, 31, 0.15);
+}
+
+
+/* =====================================================
+   TEXT DESIGN
+===================================================== */
+
+.why-choose-text {
+    width: 100%;
+    max-width: 330px;
+}
+
+.why-choose-text h3 {
+    color: #2E3A2E;
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0 0 5px;
+}
+
+.why-choose-text p {
+    color: #2E3A2E;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.65;
+    margin: 0;
+    max-width: 310px;
+}
+
+
+/* =====================================================
+   ROW 1 - IMAGE LEFT / TEXT RIGHT
+===================================================== */
+
+.why-row-one {
+    padding: 0 15px 0 0;
+}
+
+.why-row-one .why-choose-image {
+    justify-content: flex-start;
+    padding-left: 15px;
+}
+
+.why-row-one .why-choose-text {
+    justify-self: center;
+    padding-left: 12px;
+}
+
+
+/* =====================================================
+   ROW 2 - TEXT LEFT / IMAGE RIGHT
+===================================================== */
+
+.why-row-two {
+    padding: 0 15px;
+}
+
+.why-row-two .why-choose-text {
+    justify-self: start;
+    padding-left: 15px;
+}
+
+.why-row-two .why-choose-image {
+    justify-content: flex-end;
+    padding-right: 15px;
+}
+
+
+/* =====================================================
+   ROW 3 - IMAGE LEFT / TEXT RIGHT
+===================================================== */
+
+.why-row-three {
+    padding: 0 15px 0 0;
+}
+
+.why-row-three .why-choose-image {
+    justify-content: flex-start;
+    padding-left: 15px;
+}
+
+.why-row-three .why-choose-text {
+    justify-self: center;
+    padding-left: 12px;
+}
+
+
+/* =====================================================
+   LARGE TABLET / SMALL LAPTOP
+===================================================== */
+
+@media (max-width: 1199px) and (min-width: 992px) {
+
+    .why-choose-container {
+        max-width: 100%;
+    }
+
+    .why-choose-timeline {
+        max-width: 100%;
+    }
+
+    .why-choose-image img {
+        max-width: 90%;
+        height: 230px;
+    }
+
+    .why-choose-text {
+        max-width: 300px;
+    }
+
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 991px) and (min-width: 768px) {
+
+    .why-choose-section {
+        padding: 35px 25px;
+    }
+
+    .why-choose-heading h2 {
+        font-size: 28px;
+    }
+
+    .why-choose-heading p {
+        font-size: 13px;
+    }
+
+    .why-choose-row {
+        min-height: 175px;
+    }
+
+    .why-choose-image img {
+        width: 85%;
+        height: 190px;
+    }
+
+    .why-choose-text {
+        max-width: 290px;
+    }
+
+    .why-choose-text h3 {
+        font-size: 20px;
+    }
+
+    .why-choose-text p {
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .why-choose-section {
+        padding: 30px 18px;
+    }
+
+    .why-choose-heading {
+        margin-bottom: 28px;
+    }
+
+    .why-choose-heading h2 {
+        font-size: 25px;
+        line-height: 1.35;
+    }
+
+    .why-choose-heading p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    /* Hide desktop connecting lines */
+
+    .why-choose-connector {
+        display: none;
+    }
+
+    /* Stack rows vertically */
+
+    .why-choose-row {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        min-height: auto;
+        width: 100%;
+        padding: 0 !important;
+        margin-bottom: 35px;
+    }
+
+    .why-choose-row:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Images */
+
+    .why-choose-image {
+        width: 100%;
+        justify-content: center !important;
+        padding: 0 !important;
+    }
+
+    .why-choose-image img {
+        width: 100%;
+        max-width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 9px;
+    }
+
+    /* Text */
+
+    .why-choose-text {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 !important;
+        justify-self: auto;
+    }
+
+    .why-choose-text h3 {
+        font-size: 19px;
+        line-height: 1.4;
+        margin-bottom: 7px;
+    }
+
+    .why-choose-text p {
+        font-size: 13px;
+        line-height: 1.7;
+        max-width: 100%;
+    }
+
+    /* Keep middle row text before image */
+
+    .why-row-two {
+        flex-direction: column;
+    }
+
+    /* Third row: text first, image below */
+.why-row-three .why-choose-text {
+    order: 1;
+}
+
+.why-row-three .why-choose-image {
+    order: 2;
+}
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .why-choose-section {
+        padding: 25px 16px;
+    }
+
+    .why-choose-heading {
+        margin-bottom: 24px;
+    }
+
+    .why-choose-heading h2 {
+        font-size: 22px;
+    }
+
+    .why-choose-heading p {
+        font-size: 12px;
+    }
+
+    .why-choose-row {
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+
+    .why-choose-image img {
+        height: 190px;
+    }
+
+    .why-choose-text h3 {
+        font-size: 17px;
+    }
+
+    .why-choose-text p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+}
+
+
+/* =====================================================
+   EXTRA SMALL MOBILE
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .why-choose-section {
+        padding: 22px 13px;
+    }
+
+    .why-choose-heading h2 {
+        font-size: 20px;
+    }
+
+    .why-choose-heading p {
+        font-size: 11px;
+    }
+
+    .why-choose-image img {
+        height: 165px;
+    }
+
+    .why-choose-text h3 {
+        font-size: 16px;
+    }
+
+    .why-choose-text p {
+        font-size: 11px;
+        line-height: 1.65;
+    }
+
+}
+
+
+
+
+
+/* =====================================================
+   OUR COMMITMENT SECTION
+===================================================== */
+
+.commitment-section {
+    width: 100%;
+  
+
+    display: flex;
+    align-items: center;
+
+    background-image: url("/images/cta.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    padding: 40px 0;
+    overflow: hidden;
+}
+
+.commitment-container {
+    width: 100%;
+    max-width: 1236px;
+    margin: 0 auto;
+    padding: 0 8.25%;
+}
+
+/* =====================================================
+   CONTENT BOX
+===================================================== */
+
+.commitment-content {
+    width: 100%;
+    max-width: 551px;
+
+    background: rgba(177, 119, 48, 0.88);
+
+    padding: 22px 25px 20px;
+
+    color: #ffffff;
+}
+
+/* =====================================================
+   HEADING
+===================================================== */
+
+.commitment-content h2 {
+    color: #ffffff;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    margin: 0 0 10px;
+}
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.commitment-content p {
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    margin: 0 0 8px;
+    text-align: left;
+}
+
+.commitment-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 991px) {
+
+    .commitment-section {
+        min-height: 400px;
+    }
+
+    .commitment-container {
+        padding: 0 5%;
+    }
+
+    .commitment-content {
+        max-width: 520px;
+        padding: 22px;
+    }
+
+    .commitment-content h2 {
+        font-size: 28px;
+    }
+
+    .commitment-content p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .commitment-section {
+        min-height: auto;
+        padding: 45px 18px;
+
+        background-position: center;
+    }
+
+    .commitment-container {
+        padding: 0;
+    }
+
+    .commitment-content {
+        max-width: 100%;
+        padding: 22px 20px;
+
+        background: rgba(177, 119, 48, 0.90);
+    }
+
+    .commitment-content h2 {
+        font-size: 25px;
+        margin-bottom: 12px;
+    }
+
+    .commitment-content p {
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 12px;
+    }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .commitment-section {
+        padding: 30px 15px;
+    }
+
+    .commitment-content {
+        padding: 19px 16px;
+    }
+
+    .commitment-content h2 {
+        font-size: 22px;
+    }
+
+    .commitment-content p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+}

@@ -1,0 +1,409 @@
+
+/* ========================================
+   MAIN SECTION
+======================================== */
+
+.destination-section {
+    width: 100%;
+    min-height: 675px;
+    background-color: #d4b57b;
+    padding: 8px 20px 55px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ========================================
+   HEADING
+======================================== */
+
+.destination-heading {
+    text-align: center;
+    color: #2e3a2e;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.destination-heading span {
+    display: block;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.destination-heading h2 {
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #2e3a2e;
+}
+
+.destination-heading p {
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 23px;
+    color: #292820;
+}
+
+/* ========================================
+   SWIPER SLIDER
+======================================== */
+
+.destination-slider-wrapper {
+    width: 100%;
+    max-width: 1027px;
+    margin: 45px auto 0;
+}
+
+.destination-swiper {
+    width: 100%;
+    padding: 0 5px 45px;
+}
+
+.destination-swiper .swiper-slide {
+    height: auto;
+}
+
+/* ========================================
+   DESTINATION CARD
+======================================== */
+
+.destination-card {
+    width: 100%;
+    height: 379px;
+    border-radius: 18px;
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+/* Inner Flip Container */
+
+.destination-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Flip Effect */
+
+.destination-card:hover .destination-card-inner,
+.destination-card:focus-within .destination-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Front and Back */
+
+.destination-card-front,
+.destination-card-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 12px 22px rgba(76, 54, 28, 0.13);
+}
+
+/* ========================================
+   FRONT IMAGE
+======================================== */
+
+.destination-card-front {
+    transform: rotateY(0deg);
+}
+
+.destination-card-front img,
+.destination-card-back img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+/* ========================================
+   BACK SIDE
+======================================== */
+
+.destination-card-back {
+    transform: rotateY(180deg);
+    background-color: #493523;
+}
+
+/* Dark Overlay */
+
+.destination-card-back::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(25, 18, 12, 0.90) 0%,
+        rgba(25, 18, 12, 0.50) 45%,
+        rgba(25, 18, 12, 0.10) 100%
+    );
+    z-index: 1;
+}
+
+/* ========================================
+   DESTINATION NAME AND LINK
+======================================== */
+
+.destination-card-overlay {
+    position: absolute;
+    left: 25px;
+    bottom: 28px;
+    z-index: 2;
+    color: #ffffff;
+    text-align: left;
+}
+
+.destination-card-overlay h3 {
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 13px;
+
+    transform: translateY(15px);
+    opacity: 0;
+
+    transition:
+        transform 0.5s ease 0.2s,
+        opacity 0.5s ease 0.2s;
+}
+
+.destination-card-overlay a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+    padding-bottom: 6px;
+
+    transform: translateY(15px);
+    opacity: 0;
+
+    transition:
+        transform 0.5s ease 0.3s,
+        opacity 0.5s ease 0.3s,
+        color 0.3s ease;
+}
+
+.destination-card-overlay a span {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.destination-card-overlay a:hover {
+    color: #e8bb7b;
+}
+
+.destination-card-overlay a:hover span {
+    transform: translate(4px, -3px);
+}
+
+/* Reveal Text on Hover */
+
+.destination-card:hover .destination-card-overlay h3,
+.destination-card:hover .destination-card-overlay a,
+.destination-card:focus-within .destination-card-overlay h3,
+.destination-card:focus-within .destination-card-overlay a {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   NAVIGATION ARROWS
+======================================== */
+
+.destination-swiper .swiper-button-next,
+.destination-swiper .swiper-button-prev {
+    width: 42px;
+    height: 42px;
+    background-color: #ad7137;
+    border-radius: 50%;
+    color: #fff;
+}
+
+.destination-swiper .swiper-button-next::after,
+.destination-swiper .swiper-button-prev::after {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.destination-swiper .swiper-button-next:hover,
+.destination-swiper .swiper-button-prev:hover {
+    background-color: #8f592b;
+}
+
+/* ========================================
+   PAGINATION
+======================================== */
+
+.destination-swiper .swiper-pagination {
+    bottom: 0;
+}
+
+.destination-swiper .swiper-pagination-bullet {
+    background-color: #ad7137;
+    opacity: 0.45;
+}
+
+.destination-swiper .swiper-pagination-bullet-active {
+    background-color: #8f592b;
+    opacity: 1;
+}
+
+/* ========================================
+   VIEW ALL BUTTON
+======================================== */
+
+.destination-button {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.destination-button a {
+    width: 129px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    background-color: #ad7137;
+    color: #ffffff;
+    border-radius: 30px;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: all 0.3s ease;
+}
+
+.destination-button a:hover {
+    background-color: #8f592b;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(76, 54, 28, 0.2);
+}
+
+.destination-button a span {
+    font-size: 17px;
+    transition: transform 0.3s ease;
+}
+
+.destination-button a:hover span {
+    transform: translate(3px, -3px);
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1050px) {
+
+    .destination-slider-wrapper {
+        max-width: 900px;
+    }
+
+    .destination-card {
+        height: 340px;
+    }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+
+    .destination-section {
+        min-height: auto;
+        padding: 35px 20px 40px;
+    }
+
+    .destination-heading span {
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .destination-heading h2 {
+        font-size: 25px;
+        line-height: 1.3;
+    }
+
+    .destination-heading p {
+        font-size: 13px;
+        line-height: 21px;
+    }
+
+    .destination-slider-wrapper {
+        margin-top: 30px;
+        max-width: 350px;
+    }
+
+    .destination-card {
+        height: 350px;
+    }
+
+    .destination-card-overlay {
+        left: 20px;
+        bottom: 23px;
+    }
+
+    .destination-card-overlay h3 {
+        font-size: 24px;
+    }
+
+    .destination-swiper .swiper-button-next,
+    .destination-swiper .swiper-button-prev {
+        width: 35px;
+        height: 35px;
+    }
+
+    .destination-button {
+        margin-top: 10px;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 400px) {
+
+    .destination-card {
+        height: 300px;
+    }
+
+    .destination-heading h2 {
+        font-size: 22px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .destination-card-inner,
+    .destination-card-overlay h3,
+    .destination-card-overlay a {
+        transition: none;
+    }
+}

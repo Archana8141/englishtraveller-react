@@ -1,0 +1,116 @@
+
+/* ==========================================
+   GLOBAL FONT - ROBOTO
+========================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap");
+
+* {
+    font-family: "Roboto", sans-serif;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    font-weight: 400;
+}
+
+/* Form elements */
+
+button,
+input,
+textarea,
+select {
+    font-family: "Roboto", sans-serif;
+}
+
+
+
+/* ==========================================
+   GLOBAL SCROLL REVEAL ANIMATIONS
+========================================== */
+
+
+/* =========================================
+   GLOBAL SCROLL REVEAL
+========================================= */
+
+[data-reveal] {
+    opacity: 1;
+    transform: none;
+}
+
+/* Left animation */
+[data-reveal="left"] {
+    opacity: 0;
+    transform: translateX(-55px);
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Right animation */
+[data-reveal="right"] {
+    opacity: 0;
+    transform: translateX(55px);
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Bottom animation */
+[data-reveal="up"] {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Visible state */
+[data-reveal].et-visible {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    [data-reveal="left"] {
+        transform: translateX(-25px);
+    }
+
+    [data-reveal="right"] {
+        transform: translateX(25px);
+    }
+
+    [data-reveal="up"] {
+        transform: translateY(20px);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-reveal].et-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* Prevent horizontal page scrolling */
+html,
+body,
+#root {
+    max-width: 100%;
+    overflow-x: clip;
+}

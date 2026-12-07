@@ -1,0 +1,320 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+/* ==========================================================
+   Section + background
+   ========================================================== */
+.hero-section {
+    --hero-brown: #a0603a;
+    --hero-brown-dark: #8b5a3a;
+    --hero-brown-text: #6b3a24;
+    --hero-placeholder: #8b6d5c;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 661px;
+    overflow: hidden;
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* fallback sunset gradient if the image is missing */
+    background: linear-gradient(180deg, #d98a3d 0%, #a8603f 55%, #4a3a30 100%);
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(40, 20, 10, 0.12);
+}
+
+/* Same container as header + footer */
+.hero-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1425px;
+    margin: 0 auto;
+    padding: 80px 60px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: #a5663d73;
+}
+
+
+/* ==========================================================
+   Left copy
+   ========================================================== */
+.hero-copy {
+    max-width: 480px;
+    margin-top: 40px;
+    color: #fff;
+}
+
+.hero-copy h1 {
+    margin: 0;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
+}
+
+.hero-copy p {
+    margin: 14px 0 0;
+    max-width: 420px;
+    font-size: 16px;
+    line-height: 2;
+    color: #fff;
+}
+
+/* ==========================================================
+   Glass card
+   ========================================================== */
+.hero-card {
+    flex-shrink: 0;
+    width: 530px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 25px 25px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.42);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+/* Return / One-way toggle */
+.hero-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.38);
+}
+
+.hero-toggle button {
+    border: 0;
+    border-radius: 999px;
+    padding: 0 22px;
+    height: 55px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--hero-brown-text);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hero-toggle button.active {
+    background: var(--hero-brown);
+    color: #fff;
+    font-weight: 700;
+}
+
+.hero-toggle button:focus-visible,
+.hero-search-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ==========================================================
+   Fields
+   ========================================================== */
+.hero-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.hero-field input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: #3b2f2a;
+}
+
+.hero-field__icon {
+    display: flex;
+    flex-shrink: 0;
+    color: #3b2f2a;
+    pointer-events: none;
+}
+
+/* Underline fields (city / destination) */
+.hero-field--line {
+    height: 40px;
+    margin-top: 48px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.75);
+    padding: 0 0 0 5px;
+}
+
+.hero-field--line.hero-field--first {
+    margin-top: 29px;
+}
+
+.hero-field--line input {
+    font-weight: 500;
+    color: #3b2f2a;
+}
+
+.hero-field--line input::placeholder {
+    color: var(--hero-placeholder);
+    opacity: 1;
+}
+
+.hero-field--line:focus-within {
+    border-bottom-color: #fff;
+}
+
+/* White box fields (passenger, dates) */
+.hero-field--box {
+    height: 49px;
+    background: #fff;
+    border-radius: 6px;
+    padding: 0 16px;
+}
+
+.hero-field--box input::placeholder {
+    color: #5a4a42;
+    opacity: 1;
+}
+
+.hero-field--box:focus-within {
+    box-shadow: 0 0 0 2px rgba(160, 96, 58, 0.6);
+}
+
+.hero-field--passenger {
+    margin-top: 40px;
+}
+
+/* Hide number spinners */
+.hero-field--passenger input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.hero-field--passenger input::-webkit-outer-spin-button,
+.hero-field--passenger input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Dates */
+.hero-dates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 38px;
+}
+
+.hero-dates .hero-field--box {
+    height: 50px;
+}
+
+.hero-field__icon--top {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+}
+
+.hero-field--box.is-disabled {
+    opacity: 0.55;
+}
+
+.hero-field--box input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* ==========================================================
+   Search button
+   ========================================================== */
+.hero-search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 45px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--hero-brown-dark);
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.hero-search-btn:hover {
+    background: #74482d;
+}
+
+/* ==========================================================
+   Responsive (same 992px breakpoint as header / footer)
+   ========================================================== */
+@media (max-width: 991.98px) {
+    .hero-container {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 56px 20px;
+        gap: 36px;
+    }
+
+    .hero-copy {
+        margin-top: 0;
+        max-width: none;
+    }
+
+    .hero-copy h1 {
+        font-size: 40px;
+    }
+
+    .hero-card {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-copy h1 {
+        font-size: 32px;
+    }
+
+    .hero-copy p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .hero-card {
+        padding: 18px 16px 12px;
+    }
+
+    .hero-toggle button {
+        height: 46px;
+        font-size: 18px;
+        padding: 0 18px;
+    }
+
+    .hero-dates {
+        grid-template-columns: 1fr;
+    }
+}

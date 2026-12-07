@@ -1,0 +1,594 @@
+
+/* =========================================
+   STACKING SCROLL CARDS SECTION
+========================================= */
+
+.stack-section {
+    position: relative;
+    width: 100%;
+    overflow: visible;
+}
+
+.mobileSwiper {
+    width: 100%;
+    overflow: visible;
+}
+
+/* =========================================
+   CARD DESIGN
+========================================= */
+
+.stack-card {
+    position: sticky;
+    top: 0;
+
+    width: 100%;
+    min-height: 550px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 50px 0;
+    margin-bottom: 0;
+
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* =========================================
+   CARD BACKGROUND COLORS
+========================================= */
+
+.card1 {
+    background: #FFF2DA;
+    z-index: 1;
+}
+
+.card2 {
+    background: #F5E5D5;
+    z-index: 2;
+}
+
+.card3 {
+    background: #E8EBDD;
+    z-index: 3;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.stack-container {
+    width: 1200px;
+    max-width: 95%;
+    margin: 0 auto;
+}
+
+.international-container {
+    width: 100%;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 70px;
+}
+
+/* =========================================
+   IMAGE LEFT
+========================================= */
+
+.image-box {
+    width: 55%;
+    flex-shrink: 0;
+
+    opacity: 0;
+    transform: translateX(-60px) scale(0.95);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+}
+
+.stack-card.in-view .image-box {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+.image-box img {
+    width: 85%;
+    height: 500px;
+
+    display: block;
+
+    object-fit: cover;
+    border-radius: 16px;
+
+    margin: 0 auto;
+
+    transition:
+        transform 0.6s ease,
+        box-shadow 0.6s ease;
+}
+
+.image-box:hover img {
+    transform: scale(1.02);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   TEXT RIGHT
+========================================= */
+
+.stack-content {
+    width: 45%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    text-align: left;
+
+    opacity: 0;
+    transform: translateX(60px);
+
+    transition:
+        opacity 0.9s ease 0.15s,
+        transform 0.9s ease 0.15s;
+}
+
+.stack-card.in-view .stack-content {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* NUMBER */
+
+.stack-content .number {
+    font-size: 70px;
+    font-weight: 700;
+    line-height: 1;
+
+    margin-bottom: 10px;
+
+    color: #2E3A2E;
+
+    opacity: 0;
+    transform: scale(0.5);
+
+    transition:
+        opacity 0.6s ease 0.3s,
+        transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+}
+
+.stack-card.in-view .number {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* SUBTITLE */
+
+.stack-content .sub-title {
+    display: block;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    margin-bottom: 10px;
+
+    color: #9c6037;
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    transition:
+        opacity 0.6s ease 0.45s,
+        transform 0.6s ease 0.45s;
+}
+
+.stack-card.in-view .sub-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* HEADING */
+
+.stack-content h2 {
+    font-size: 38px;
+    font-weight: 600;
+
+    margin-bottom: 20px;
+
+    color: #2E3A2E;
+    text-align: left;
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    transition:
+        opacity 0.6s ease 0.55s,
+        transform 0.6s ease 0.55s;
+}
+
+.stack-card.in-view .stack-content h2 {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* PARAGRAPH */
+
+.stack-content p {
+    font-size: 17px;
+    line-height: 30px;
+
+    max-width: 450px;
+    margin-bottom: 35px;
+
+    color: #2E3A2E;
+    text-align: left;
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    transition:
+        opacity 0.6s ease 0.65s,
+        transform 0.6s ease 0.65s;
+}
+
+.stack-card.in-view .stack-content p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.stack-content .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: fit-content;
+
+    padding: 14px 28px;
+    border-radius: 40px;
+
+    text-decoration: none;
+
+    background: #9c6037;
+    color: #fff;
+
+    position: relative;
+    overflow: hidden;
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    transition:
+        opacity 0.6s ease 0.75s,
+        transform 0.6s ease 0.75s,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.stack-card.in-view .btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stack-content .btn::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: -75%;
+
+    width: 50%;
+    height: 100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.stack-content .btn:hover::before {
+    left: 130%;
+}
+
+.stack-content .btn:hover {
+    background: #7c4d2c;
+    box-shadow: 0 10px 22px rgba(124, 77, 44, 0.35);
+}
+
+.stack-content .btn span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.stack-content .btn:hover span {
+    transform: translate(3px, -3px);
+}
+
+/* =========================================
+   DESKTOP STACKING
+========================================= */
+
+@media (min-width: 992px) {
+
+    .stack-section,
+    .mobileSwiper {
+        overflow: visible;
+    }
+
+    .mobileSwiper .swiper-wrapper {
+        display: block;
+        transform: none !important;
+    }
+
+    /*
+       Remove slide wrapper layout boxes
+       so sticky cards share one scroll container.
+    */
+
+    .mobileSwiper .swiper-slide {
+        display: contents;
+    }
+
+    .stack-card {
+        position: sticky;
+        top: 0;
+
+        min-height: 550px;
+        margin-bottom: 0;
+    }
+
+    .card1 {
+        z-index: 1;
+    }
+
+    .card2 {
+        z-index: 2;
+    }
+
+    .card3 {
+        z-index: 3;
+    }
+
+    .swiper-pagination {
+        display: none;
+    }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .stack-container {
+        width: 100%;
+        padding: 0 40px;
+    }
+}
+
+@media (max-width: 1024px) {
+
+    .international-container {
+        gap: 40px;
+    }
+
+    .stack-content h2 {
+        font-size: 32px;
+    }
+
+    .stack-content .number {
+        font-size: 56px;
+    }
+
+    .image-box img {
+        height: 420px;
+    }
+}
+
+/* =========================================
+   MOBILE SWIPER
+========================================= */
+
+@media (max-width: 991px) {
+
+    .mobileSwiper {
+        overflow: hidden;
+    }
+
+    .mobileSwiper .swiper-wrapper {
+        display: flex;
+    }
+
+    .mobileSwiper .swiper-slide {
+        display: flex;
+        height: auto;
+    }
+
+    .stack-card {
+        position: relative;
+        top: auto;
+
+        width: 100%;
+        min-height: auto;
+
+        margin-bottom: 0;
+        padding: 35px 20px;
+
+        display: flex;
+        align-items: center;
+    }
+
+    .stack-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .international-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+
+        text-align: center;
+    }
+
+    /* IMAGE */
+
+    .image-box {
+        width: 100%;
+        transform: translateY(30px);
+    }
+
+    .image-box img {
+        width: 100%;
+        height: 320px;
+    }
+
+    /* CONTENT */
+
+    .stack-content {
+        width: 100%;
+
+        align-items: center;
+        text-align: center;
+
+        transform: translateY(30px);
+    }
+
+    .stack-card.in-view .image-box,
+    .stack-card.in-view .stack-content {
+        transform: translateY(0);
+    }
+
+    .stack-content .number {
+        font-size: 45px;
+    }
+
+    .stack-content .sub-title {
+        font-size: 16px;
+    }
+
+    .stack-content h2 {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    .stack-content p {
+        font-size: 16px;
+        line-height: 26px;
+
+        margin: auto auto 25px;
+        text-align: center;
+    }
+
+    /* PAGINATION */
+
+    .swiper-pagination {
+        position: relative;
+        margin-top: 20px;
+    }
+
+    .swiper-pagination-bullet-active {
+        background: #9c6037;
+    }
+
+    /* MOBILE ANIMATION DELAYS */
+
+    .stack-content .number {
+        transition-delay: 0.2s;
+    }
+
+    .stack-content .sub-title {
+        transition-delay: 0.25s;
+    }
+
+    .stack-content h2 {
+        transition-delay: 0.3s;
+    }
+
+    .stack-content p {
+        transition-delay: 0.4s;
+    }
+
+    .stack-content .btn {
+        transition-delay: 0.5s;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .image-box img {
+        height: 260px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .image-box img {
+        height: 220px;
+    }
+
+    .stack-content .number {
+        font-size: 36px;
+    }
+
+    .stack-content h2 {
+        font-size: 24px;
+    }
+
+    .stack-content p {
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    .stack-content .btn {
+        padding: 12px 22px;
+        font-size: 15px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .image-box,
+    .stack-content,
+    .stack-content .number,
+    .stack-content .sub-title,
+    .stack-content h2,
+    .stack-content p,
+    .stack-content .btn,
+    .stack-content .btn::before,
+    .stack-content .btn span {
+
+        transition: none !important;
+        animation: none !important;
+
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+
+
+
+
