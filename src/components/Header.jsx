@@ -1,6 +1,13 @@
 
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+
+import API from "../api/axios";
 import "./Header.css";
+
+/* =========================================
+   SEARCH ICON
+========================================= */
 
 const SearchIcon = ({ size = 20 }) => (
     <svg
@@ -18,6 +25,7 @@ const SearchIcon = ({ size = 20 }) => (
             stroke="currentColor"
             strokeWidth="2"
         />
+
         <path
             d="M20 20L16.65 16.65"
             stroke="currentColor"
@@ -27,11 +35,122 @@ const SearchIcon = ({ size = 20 }) => (
     </svg>
 );
 
+/* =========================================
+   API RESPONSE HELPER
+========================================= */
+
+const getArrayFromResponse = (response, key) => {
+    const data = response?.data;
+
+    if (Array.isArray(data)) return data;
+
+    if (Array.isArray(data?.[key])) return data[key];
+
+    if (Array.isArray(data?.data)) return data.data;
+
+    if (Array.isArray(data?.data?.[key])) {
+        return data.data[key];
+    }
+
+    return [];
+};
+
+/* =========================================
+   TEXT NORMALIZER
+========================================= */
+
+const normalizeText = (value = "") => {
+    return String(value)
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]/g, "");
+};
+
+/* =========================================
+   ID NORMALIZER
+========================================= */
+
+const normalizeId = (value) => {
+    if (
+        value === null ||
+        value === undefined ||
+        value === ""
+    ) {
+        return "";
+    }
+
+    return String(value).trim();
+};
+
+/* =========================================
+   CATEGORY HELPERS
+========================================= */
+
+const getCategoryId = (category) =>
+    category?.id ??
+    category?.category_id ??
+    category?.categoryId;
+
+const getCategoryName = (category) =>
+    category?.name ||
+    category?.category_name ||
+    category?.title ||
+    "";
+
+const getCategorySlug = (category) =>
+    category?.slug ||
+    category?.category_slug ||
+    category?.category_url ||
+    "";
+
+/* =========================================
+   SUBCATEGORY HELPERS
+========================================= */
+
+const getSubcategoryId = (subcategory) =>
+    subcategory?.id ??
+    subcategory?.subcategory_id ??
+    subcategory?.subcategoryId;
+
+const getSubcategoryName = (subcategory) =>
+    subcategory?.name ||
+    subcategory?.subcategory_name ||
+    subcategory?.title ||
+    "";
+
+const getSubcategorySlug = (subcategory) =>
+    subcategory?.slug ||
+    subcategory?.subcategory_slug ||
+    subcategory?.subcategory_url ||
+    "";
+
+const getSubcategoryParentId = (subcategory) =>
+    subcategory?.category_id ??
+    subcategory?.categoryId ??
+    subcategory?.category?.id ??
+    subcategory?.parent_category_id;
+
+/* =========================================
+   EXCLUDE OLD BLOG ONLY
+========================================= */
+
+const isExcludedItem = (name = "", slug = "") => {
+    return (
+        normalizeText(name) === "oldblog" ||
+        normalizeText(slug) === "oldblog"
+    );
+};
+
+/* =========================================
+   SEARCH RESULTS
+========================================= */
+
 const SearchResults = ({ results, loading, active }) => {
     if (!active) return null;
 
     return (
         <div className="search-dropdown active">
+
             {loading ? (
                 <div className="search-dropdown-loading">
                     Searching...
@@ -42,11 +161,15 @@ const SearchResults = ({ results, loading, active }) => {
                 </div>
             ) : (
                 results.map((blog, index) => (
-                    <a
-                        href={blog.url}
+                    <Link
+                        to={
+                            blog.url ||
+                            `/blog/${blog.blog_url || blog.slug}`
+                        }
                         className="search-dropdown-item"
-                        key={blog.id || index}
+                        key={blog.id || blog.blog_id || index}
                     >
+
                         {blog.image && (
                             <img
                                 src={blog.image}
@@ -54,20 +177,42 @@ const SearchResults = ({ results, loading, active }) => {
                                 loading="lazy"
                             />
                         )}
-                        <span>{blog.title}</span>
-                    </a>
+
+                        <span>
+                            {blog.title || blog.blog_heading}
+                        </span>
+
+                    </Link>
                 ))
             )}
+
         </div>
     );
 };
 
+/* =========================================
+   HEADER COMPONENT
+========================================= */
+
 const Header = ({
-    categories = [],
     searchUrl = "/search",
     ajaxSearchUrl = "/search/ajax",
 }) => {
-    const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+
+    /* =========================================
+       STATES
+    ========================================= */
+
+    const [categories, setCategories] = useState([]);
+
+    const [categoriesLoading, setCategoriesLoading] =
+        useState(true);
+
+    const [categoryError, setCategoryError] =
+        useState("");
+
+    const [mobileSearchOpen, setMobileSearchOpen] =
+        useState(false);
 
     const [desktopQuery, setDesktopQuery] = useState("");
     const [mobileQuery, setMobileQuery] = useState("");
@@ -81,11 +226,187 @@ const Header = ({
     const [desktopActive, setDesktopActive] = useState(false);
     const [mobileActive, setMobileActive] = useState(false);
 
+    /* =========================================
+       REFS
+    ========================================= */
+
     const searchWrapperRef = useRef(null);
     const toggleRef = useRef(null);
     const navbarRef = useRef(null);
 
-    // Close mobile search when clicking outside
+    /* =========================================
+       FETCH CATEGORIES AND SUBCATEGORIES
+    ========================================= */
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        const fetchCategories = async () => {
+            try {
+                setCategoriesLoading(true);
+                setCategoryError("");
+
+                const [
+                    categoryResponse,
+                    subcategoryResponse,
+                ] = await Promise.all([
+                    API.get("/categories", {
+                        signal: controller.signal,
+                    }),
+
+                    API.get("/subcategories", {
+                        signal: controller.signal,
+                    }),
+                ]);
+
+                const categoryData = getArrayFromResponse(
+                    categoryResponse,
+                    "categories"
+                );
+
+                const subcategoryData = getArrayFromResponse(
+                    subcategoryResponse,
+                    "subcategories"
+                );
+
+                console.log(
+                    "Backend Categories:",
+                    categoryData
+                );
+
+                console.log(
+                    "Backend Subcategories:",
+                    subcategoryData
+                );
+
+                /* =================================
+                   FORMAT CATEGORIES
+                ================================= */
+
+                const formattedCategories = categoryData
+                    .filter((category) => {
+                        const name = getCategoryName(category);
+                        const slug = getCategorySlug(category);
+
+                        return (
+                            getCategoryId(category) !== undefined &&
+                            getCategoryId(category) !== null &&
+                            name &&
+                            slug &&
+                            !isExcludedItem(name, slug)
+                        );
+                    })
+                    .map((category) => {
+                        const categoryId = getCategoryId(category);
+
+                        const categoryName =
+                            getCategoryName(category);
+
+                        const categorySlug =
+                            getCategorySlug(category);
+
+                        /* =================================
+                           MATCH SUBCATEGORIES WITH PARENT
+                        ================================= */
+
+                        const matchedSubcategories =
+                            subcategoryData
+                                .filter((subcategory) => {
+                                    const parentCategoryId =
+                                        getSubcategoryParentId(
+                                            subcategory
+                                        );
+
+                                    return (
+                                        normalizeId(parentCategoryId) ===
+                                        normalizeId(categoryId)
+                                    );
+                                })
+                                .filter((subcategory) => {
+                                    const name =
+                                        getSubcategoryName(subcategory);
+
+                                    const slug =
+                                        getSubcategorySlug(subcategory);
+
+                                    return (
+                                        getSubcategoryId(subcategory) !==
+                                            undefined &&
+                                        getSubcategoryId(subcategory) !==
+                                            null &&
+                                        name &&
+                                        slug &&
+                                        !isExcludedItem(name, slug)
+                                    );
+                                })
+                                .map((subcategory) => ({
+                                    id: getSubcategoryId(subcategory),
+
+                                    name: getSubcategoryName(
+                                        subcategory
+                                    ),
+
+                                    slug: getSubcategorySlug(
+                                        subcategory
+                                    ),
+                                }));
+
+                        return {
+                            id: categoryId,
+                            name: categoryName,
+                            slug: categorySlug,
+                            subcategories: matchedSubcategories,
+                        };
+                    });
+
+                if (!controller.signal.aborted) {
+                    setCategories(formattedCategories);
+
+                    console.log(
+                        "Final Header Categories:",
+                        formattedCategories
+                    );
+                }
+
+            } catch (error) {
+                if (
+                    error.name === "CanceledError" ||
+                    error.code === "ERR_CANCELED" ||
+                    error.name === "AbortError"
+                ) {
+                    return;
+                }
+
+                console.error(
+                    "Header Categories Error:",
+                    error
+                );
+
+                if (!controller.signal.aborted) {
+                    setCategoryError(
+                        "Unable to load categories"
+                    );
+
+                    setCategories([]);
+                }
+
+            } finally {
+                if (!controller.signal.aborted) {
+                    setCategoriesLoading(false);
+                }
+            }
+        };
+
+        fetchCategories();
+
+        return () => controller.abort();
+
+    }, []);
+
+    /* =========================================
+       CLOSE MOBILE SEARCH ON OUTSIDE CLICK
+    ========================================= */
+
     useEffect(() => {
         const handleClickOutside = (event) => {
             if (
@@ -98,19 +419,29 @@ const Header = ({
             }
         };
 
-        document.addEventListener("click", handleClickOutside);
+        document.addEventListener(
+            "click",
+            handleClickOutside
+        );
 
         return () => {
-            document.removeEventListener("click", handleClickOutside);
+            document.removeEventListener(
+                "click",
+                handleClickOutside
+            );
         };
     }, []);
 
-    // Close Bootstrap mobile menu when selecting a link
+    /* =========================================
+       CLOSE MOBILE NAVBAR
+    ========================================= */
+
     const closeMobileMenu = () => {
         const navbar = navbarRef.current;
 
         if (navbar && window.bootstrap) {
-            const collapse = window.bootstrap.Collapse.getInstance(navbar);
+            const collapse =
+                window.bootstrap.Collapse.getInstance(navbar);
 
             if (collapse) {
                 collapse.hide();
@@ -118,7 +449,10 @@ const Header = ({
         }
     };
 
-    // Desktop live search
+    /* =========================================
+       DESKTOP LIVE SEARCH
+    ========================================= */
+
     useEffect(() => {
         const query = desktopQuery.trim();
 
@@ -140,6 +474,7 @@ const Header = ({
                     `${ajaxSearchUrl}?q=${encodeURIComponent(query)}`,
                     {
                         signal: controller.signal,
+
                         headers: {
                             "X-Requested-With": "XMLHttpRequest",
                             Accept: "application/json",
@@ -148,21 +483,53 @@ const Header = ({
                 );
 
                 if (!response.ok) {
-                    throw new Error("Search request failed");
+                    throw new Error(
+                        "Search request failed"
+                    );
                 }
 
                 const data = await response.json();
 
                 if (!Array.isArray(data)) {
-                    throw new Error("Invalid search response");
+                    throw new Error(
+                        "Invalid search response"
+                    );
                 }
 
-                setDesktopResults(data);
+                const filteredResults = data.filter((blog) => {
+                    const categoryName =
+                        blog.category_name ||
+                        blog.category?.name ||
+                        blog.category ||
+                        "";
+
+                    const categorySlug =
+                        blog.category_slug ||
+                        blog.category_url ||
+                        blog.category?.slug ||
+                        "";
+
+                    return !isExcludedItem(
+                        categoryName,
+                        categorySlug
+                    );
+                });
+
+                setDesktopResults(filteredResults);
+
             } catch (error) {
-                if (error.name !== "AbortError") {
-                    console.error("Desktop search error:", error);
+                if (
+                    error.name !== "AbortError" &&
+                    error.name !== "CanceledError"
+                ) {
+                    console.error(
+                        "Desktop search error:",
+                        error
+                    );
+
                     setDesktopResults([]);
                 }
+
             } finally {
                 if (!controller.signal.aborted) {
                     setDesktopLoading(false);
@@ -174,9 +541,13 @@ const Header = ({
             clearTimeout(timer);
             controller.abort();
         };
+
     }, [desktopQuery, ajaxSearchUrl]);
 
-    // Mobile live search
+    /* =========================================
+       MOBILE LIVE SEARCH
+    ========================================= */
+
     useEffect(() => {
         const query = mobileQuery.trim();
 
@@ -198,6 +569,7 @@ const Header = ({
                     `${ajaxSearchUrl}?q=${encodeURIComponent(query)}`,
                     {
                         signal: controller.signal,
+
                         headers: {
                             "X-Requested-With": "XMLHttpRequest",
                             Accept: "application/json",
@@ -206,21 +578,53 @@ const Header = ({
                 );
 
                 if (!response.ok) {
-                    throw new Error("Search request failed");
+                    throw new Error(
+                        "Search request failed"
+                    );
                 }
 
                 const data = await response.json();
 
                 if (!Array.isArray(data)) {
-                    throw new Error("Invalid search response");
+                    throw new Error(
+                        "Invalid search response"
+                    );
                 }
 
-                setMobileResults(data);
+                const filteredResults = data.filter((blog) => {
+                    const categoryName =
+                        blog.category_name ||
+                        blog.category?.name ||
+                        blog.category ||
+                        "";
+
+                    const categorySlug =
+                        blog.category_slug ||
+                        blog.category_url ||
+                        blog.category?.slug ||
+                        "";
+
+                    return !isExcludedItem(
+                        categoryName,
+                        categorySlug
+                    );
+                });
+
+                setMobileResults(filteredResults);
+
             } catch (error) {
-                if (error.name !== "AbortError") {
-                    console.error("Mobile search error:", error);
+                if (
+                    error.name !== "AbortError" &&
+                    error.name !== "CanceledError"
+                ) {
+                    console.error(
+                        "Mobile search error:",
+                        error
+                    );
+
                     setMobileResults([]);
                 }
+
             } finally {
                 if (!controller.signal.aborted) {
                     setMobileLoading(false);
@@ -232,24 +636,35 @@ const Header = ({
             clearTimeout(timer);
             controller.abort();
         };
+
     }, [mobileQuery, ajaxSearchUrl]);
+
+    /* =========================================
+       RENDER HEADER
+    ========================================= */
 
     return (
         <header className="main-header">
+
             <div className="container">
 
-                {/* Navbar */}
                 <nav className="navbar navbar-expand-lg">
 
-                    {/* Logo */}
-                    <a className="navbar-brand" href="/">
+                    {/* LOGO */}
+
+                    <Link
+                        className="navbar-brand"
+                        to="/"
+                        onClick={closeMobileMenu}
+                    >
                         <img
                             src="/images/logo.png"
                             alt="English Traveller Logo"
                         />
-                    </a>
+                    </Link>
 
-                    {/* Mobile Actions */}
+                    {/* MOBILE ACTIONS */}
+
                     <div className="mobile-header-actions">
 
                         <button
@@ -280,76 +695,108 @@ const Header = ({
 
                     </div>
 
-                    {/* Navigation */}
+                    {/* NAVIGATION */}
+
                     <div
                         className="collapse navbar-collapse"
                         id="navbarNav"
                         ref={navbarRef}
                     >
+
                         <ul className="navbar-nav mx-auto">
 
-                            {categories.map((category) => {
-                                const subcategories =
-                                    category.subcategories || [];
+                            {categoriesLoading ? (
+                                <li className="nav-item">
+                                    <span className="nav-link">
+                                        Loading...
+                                    </span>
+                                </li>
+                            ) : categoryError ? (
+                                <li className="nav-item">
+                                    <span className="nav-link">
+                                        Categories unavailable
+                                    </span>
+                                </li>
+                            ) : (
+                                categories.map((category) => {
+                                    const subcategories =
+                                        category.subcategories || [];
 
-                                return subcategories.length > 0 ? (
-                                    <li
-                                        className="nav-item dropdown"
-                                        key={category.id}
-                                    >
-                                        <a
-                                            className="nav-link dropdown-toggle"
-                                            href={`/category/${subcategories[0].slug}`}
-                                            id={`dropdown-${category.slug}`}
-                                            role="button"
-                                            data-bs-toggle="dropdown"
-                                            aria-expanded="false"
+                                    return (
+                                        <li
+                                            className={
+                                                subcategories.length > 0
+                                                    ? "nav-item dropdown"
+                                                    : "nav-item"
+                                            }
+                                            key={category.id}
                                         >
-                                            {category.name}
-                                        </a>
 
-                                        <ul
-                                            className="dropdown-menu"
-                                            aria-labelledby={`dropdown-${category.slug}`}
-                                        >
-                                            {subcategories.map((subcategory) => (
-                                                <li key={subcategory.id}>
-                                                    <a
-                                                        className="dropdown-item"
-                                                        href={`/category/${subcategory.slug}`}
+                                            {subcategories.length > 0 ? (
+                                                <>
+                                                    {/* CATEGORY LINK */}
+
+                                                    <Link
+                                                        className="nav-link dropdown-toggle"
+                                                        to={`/${category.slug}`}
+                                                        id={`dropdown-${category.id}`}
+                                                        role="button"
+                                                        data-bs-toggle="dropdown"
+                                                        aria-expanded="false"
                                                         onClick={closeMobileMenu}
                                                     >
-                                                        {subcategory.name}
-                                                    </a>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </li>
-                                ) : (
-                                    <li
-                                        className="nav-item"
-                                        key={category.id}
-                                    >
-                                        <a
-                                            className="nav-link"
-                                            href={`/category/${category.slug}`}
-                                            onClick={closeMobileMenu}
-                                        >
-                                            {category.name}
-                                        </a>
-                                    </li>
-                                );
-                            })}
+                                                        {category.name}
+                                                    </Link>
+
+                                                    {/* SUBCATEGORY DROPDOWN */}
+
+                                                    <ul
+                                                        className="dropdown-menu"
+                                                        aria-labelledby={`dropdown-${category.id}`}
+                                                    >
+                                                        {subcategories.map(
+                                                            (subcategory) => (
+                                                                <li
+                                                                    key={subcategory.id}
+                                                                >
+                                                                    <Link
+                                                                        className="dropdown-item"
+                                                                        to={`/${subcategory.slug}`}
+                                                                        onClick={closeMobileMenu}
+                                                                    >
+                                                                        {subcategory.name}
+                                                                    </Link>
+                                                                </li>
+                                                            )
+                                                        )}
+                                                    </ul>
+                                                </>
+                                            ) : (
+                                                <Link
+                                                    className="nav-link"
+                                                    to={`/${category.slug}`}
+                                                    onClick={closeMobileMenu}
+                                                >
+                                                    {category.name}
+                                                </Link>
+                                            )}
+
+                                        </li>
+                                    );
+                                })
+                            )}
 
                         </ul>
 
-                        {/* Desktop Search */}
+                        {/* DESKTOP SEARCH */}
+
                         <form
                             action={searchUrl}
                             method="GET"
                             className="header-search desktop-search"
                             autoComplete="off"
                         >
+
                             <input
                                 type="text"
                                 name="q"
@@ -361,7 +808,10 @@ const Header = ({
                                 aria-label="Search"
                             />
 
-                            <button type="submit" aria-label="Search">
+                            <button
+                                type="submit"
+                                aria-label="Search"
+                            >
                                 <SearchIcon />
                             </button>
 
@@ -370,10 +820,15 @@ const Header = ({
                                 loading={desktopLoading}
                                 active={desktopActive}
                             />
+
                         </form>
 
-                        {/* Phone */}
-                        <a href="tel:+18444263868" className="phone-btn">
+                        {/* PHONE */}
+
+                        <a
+                            href="tel:+18444263868"
+                            className="phone-btn"
+                        >
                             <img
                                 src="/images/call-calling.png"
                                 alt=""
@@ -381,13 +836,16 @@ const Header = ({
                                 width="20"
                                 height="20"
                             />
+
                             +1-844-426-3868
                         </a>
 
                     </div>
+
                 </nav>
 
-                {/* Mobile Search */}
+                {/* MOBILE SEARCH */}
+
                 <div
                     className={`mobile-search-wrapper ${
                         mobileSearchOpen ? "active" : ""
@@ -395,12 +853,14 @@ const Header = ({
                     id="mobileSearchWrapper"
                     ref={searchWrapperRef}
                 >
+
                     <form
                         action={searchUrl}
                         method="GET"
                         className="mobile-search-form"
                         autoComplete="off"
                     >
+
                         <input
                             type="text"
                             name="q"
@@ -412,7 +872,10 @@ const Header = ({
                             aria-label="Search"
                         />
 
-                        <button type="submit" aria-label="Search">
+                        <button
+                            type="submit"
+                            aria-label="Search"
+                        >
                             <SearchIcon />
                         </button>
 
@@ -421,10 +884,13 @@ const Header = ({
                             loading={mobileLoading}
                             active={mobileActive}
                         />
+
                     </form>
+
                 </div>
 
             </div>
+
         </header>
     );
 };

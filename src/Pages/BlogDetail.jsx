@@ -1,123 +1,264 @@
+import React, {
+    useEffect,
+    useMemo,
+    useRef,
+    useState
+} from "react";
 
-import React from "react";
 import { Link, useParams } from "react-router-dom";
+
+import API from "../api/axios";
+
 import "./BlogDetail.css";
 
+
 /* =========================================
-   BLOG DETAIL DATA
+   API RESPONSE HELPER
 ========================================= */
 
+const getArrayFromResponse = (response, key) => {
+    const data = response?.data;
 
-const blogDetails = {
-    "christmas-day-flight-deals": {
-        title: "Christmas Day Flight Deals: Discover The Best Deals and Offers",
-        category: "Flight Deals",
-        image: "/images/christmas-flight-deals.webp",
-        readTime: "5 min read",
-        content: []
-    },
+    if (Array.isArray(data)) return data;
+    if (Array.isArray(data?.[key])) return data[key];
+    if (Array.isArray(data?.data)) return data.data;
+    if (Array.isArray(data?.data?.[key])) return data.data[key];
 
-    "southwest-black-friday-deals": {
-        title: "Ready to Fly for Less? Don't Miss Southwest's Black Friday Deals",
-        category: "Flight Deals",
-        image: "/images/southwest-black-friday.webp",
-        readTime: "5 min read",
-        content: []
-    },
-
-    "travel-tuesday-flight-deals": {
-        title: "Travel Tuesday Flight Deals: Book Now And Save More on Your Next Trip",
-        category: "Flight Deals",
-        image: "/images/travel-tuesday-deals.webp",
-        readTime: "5 min read",
-        content: []
-    },
-
-    "cyber-monday-flight-deals": {
-        title: "Cyber Monday Flight Deals: A Complete Guide to Finding the Best Offers",
-        category: "Flight Deals",
-        image: "/images/cyber-monday-flight-deals.webp",
-        readTime: "5 min read",
-        content: []
-    },
-
-    "american-airlines-last-minute-deals": {
-        title: "American Airlines Last-Minute Deals: How To Find Best Deals?",
-        category: "Flight Deals",
-        image: "/images/american-airlines-last-minute.webp",
-        readTime: "5 min read",
-        content: []
-    },
-
-    "american-airlines-black-friday-deals": {
-        title: "American Airlines Black Friday Deals: How to Find the Best Offers",
-        category: "Flight Deals",
-        image: "/images/american-airlines-black-friday.webp",
-        readTime: "5 min read",
-        content: []
-    },
-
-    "affordable-flight-deals": {
-        title: "Best Affordable Flight Deals for Your Next Holiday",
-        category: "Flight Deals",
-        image: "/images/affordable-flight-deals.webp",
-        readTime: "5 min read",
-        content: []
-    },
-
-    "cheap-airline-tickets": {
-        title: "How to Find Cheap Airline Tickets and Save Money",
-        category: "Travel Guide",
-        image: "/images/cheap-airline-tickets.webp",
-        readTime: "5 min read",
-        content: []
-    },
-
-    "travel-flight-discounts": {
-        title: "Top Travel Deals and Flight Discounts You Should Know",
-        category: "Travel Deals",
-        image: "/images/travel-flight-discounts.webp",
-        readTime: "5 min read",
-        content: []
-    },
-
-    "hawaiian-airlines-baggage-policy": {
-        title: "Hawaiian Airlines Baggage Policy: Complete Information on Rules, Fees, and Limits",
-        category: "Airline Baggage Policy",
-        image: "/images/hawaiian-airlines-baggage.webp",
-        readTime: "5 min read",
-        content: [
-            // Keep your existing Hawaiian Airlines article sections here.
-        ]
-    }
+    return [];
 };
 
 
-
 /* =========================================
-   RECENT BLOG POSTS
+   CATEGORY HELPERS
 ========================================= */
 
-const recentPosts = [
-    {
-        id: 1,
-        title: "Hawaiian Airlines Carry-On and Checked Bag Rules",
-        image: "/images/recent-1.jpg",
-        slug: "hawaiian-airlines-carry-on-rules"
-    },
-    {
-        id: 2,
-        title: "Airline Baggage Policy: Fees, Weight Limits and Size Restrictions",
-        image: "/images/recent-2.jpg",
-        slug: "airline-baggage-policy"
-    },
-    {
-        id: 3,
-        title: "Hawaiian Airlines Policy 2026: Complete Guide",
-        image: "/images/recent-3.jpg",
-        slug: "hawaiian-airlines-policy"
+const getCategoryId = (category) =>
+    category?.id ??
+    category?.category_id ??
+    category?.categoryId;
+
+const getCategorySlug = (category) =>
+    category?.slug ||
+    category?.category_slug ||
+    category?.category_url ||
+    "";
+
+const getCategoryName = (category) =>
+    category?.name ||
+    category?.category_name ||
+    category?.title ||
+    "";
+
+const getBlogCategoryId = (blog) =>
+    blog?.category_id ??
+    blog?.categoryId ??
+    blog?.category?.id ??
+    blog?.category?.category_id;
+
+const getBlogCategorySlug = (blog) =>
+    blog?.category_slug ||
+    blog?.category_url ||
+    blog?.category?.slug ||
+    blog?.category?.category_slug ||
+    "";
+
+const getBlogCategoryName = (blog) =>
+    blog?.category_name ||
+    blog?.category?.name ||
+    blog?.category?.category_name ||
+    "Travel";
+
+
+/* =========================================
+   SUBCATEGORY HELPERS
+========================================= */
+
+const getSubcategoryId = (subcategory) =>
+    subcategory?.id ??
+    subcategory?.subcategory_id ??
+    subcategory?.subcategoryId;
+
+const getSubcategorySlug = (subcategory) =>
+    subcategory?.slug ||
+    subcategory?.subcategory_slug ||
+    subcategory?.subcategory_url ||
+    "";
+
+const getSubcategoryName = (subcategory) =>
+    subcategory?.name ||
+    subcategory?.subcategory_name ||
+    subcategory?.title ||
+    "";
+
+const getBlogSubcategoryId = (blog) =>
+    blog?.subcategory_id ??
+    blog?.subcategoryId ??
+    blog?.subcategory?.id ??
+    blog?.subcategory?.subcategory_id;
+
+const getBlogSubcategorySlug = (blog) =>
+    blog?.subcategory_slug ||
+    blog?.subcategory_url ||
+    blog?.subcategory?.slug ||
+    blog?.subcategory?.subcategory_slug ||
+    "";
+
+
+/* =========================================
+   CREATE FALLBACK SLUG
+========================================= */
+
+const createSlug = (value = "") =>
+    String(value)
+        .toLowerCase()
+        .trim()
+        .replace(/&/g, "and")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+
+
+/* =========================================
+   GET ARTICLE URL SLUG
+
+   PRIORITY:
+   1. SUBCATEGORY
+   2. CATEGORY
+========================================= */
+
+const getArticleCategorySlug = (
+    blog,
+    categories,
+    subcategories
+) => {
+
+    /* FIRST PRIORITY: DIRECT SUBCATEGORY SLUG */
+
+    const directSubcategorySlug =
+        getBlogSubcategorySlug(blog);
+
+    if (directSubcategorySlug) {
+        return directSubcategorySlug;
     }
-];
+
+
+    /* SECOND: MATCH SUBCATEGORY ID */
+
+    const blogSubcategoryId = String(
+        getBlogSubcategoryId(blog) ?? ""
+    );
+
+    if (blogSubcategoryId) {
+
+        const matchedSubcategory = subcategories.find(
+            (subcategory) =>
+                String(getSubcategoryId(subcategory) ?? "") ===
+                blogSubcategoryId
+        );
+
+        const subcategorySlug =
+            getSubcategorySlug(matchedSubcategory);
+
+        if (subcategorySlug) {
+            return subcategorySlug;
+        }
+    }
+
+
+    /* THIRD: SUBCATEGORY NAME */
+
+    const subcategoryName =
+        blog?.subcategory_name ||
+        blog?.subcategory?.name ||
+        blog?.subcategory?.subcategory_name ||
+        "";
+
+    if (subcategoryName) {
+        return createSlug(subcategoryName);
+    }
+
+
+    /* SECOND PRIORITY: CATEGORY */
+
+    const directCategorySlug =
+        getBlogCategorySlug(blog);
+
+    if (directCategorySlug) {
+        return directCategorySlug;
+    }
+
+
+    /* MATCH CATEGORY ID */
+
+    const blogCategoryId = String(
+        getBlogCategoryId(blog) ?? ""
+    );
+
+    if (blogCategoryId) {
+
+        const matchedCategory = categories.find(
+            (category) =>
+                String(getCategoryId(category) ?? "") ===
+                blogCategoryId
+        );
+
+        const categorySlug =
+            getCategorySlug(matchedCategory);
+
+        if (categorySlug) {
+            return categorySlug;
+        }
+    }
+
+
+    /* LAST FALLBACK */
+
+    return createSlug(getBlogCategoryName(blog)) || "blog";
+};
+
+
+/* =========================================
+   IMAGE URL
+========================================= */
+
+const getImageUrl = (image) => {
+    if (!image) return "";
+
+    if (/^https?:\/\//i.test(image)) {
+        return image;
+    }
+
+    const baseURL = API.defaults.baseURL || "";
+    const backendUrl = baseURL.replace(/\/api\/?$/, "");
+
+    const imagePath = image
+        .replace(/^\/+/, "")
+        .split("/")
+        .map((part) => encodeURIComponent(part))
+        .join("/");
+
+    return `${backendUrl}/${imagePath}`;
+};
+
+
+/* =========================================
+   FORMAT DATE
+========================================= */
+
+const formatDate = (date) => {
+    if (!date) return "";
+
+    const dateValue = new Date(date);
+
+    if (Number.isNaN(dateValue.getTime())) {
+        return "";
+    }
+
+    return dateValue.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "2-digit"
+    });
+};
 
 
 /* =========================================
@@ -126,50 +267,74 @@ const recentPosts = [
 
 const TableOfContents = ({ sections }) => {
 
-    return (
+    const handleClick = (e, id) => {
+        e.preventDefault();
 
+        document.getElementById(id)?.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    };
+
+    return (
         <div className="detail-sidebar-card toc-card">
 
             <h3>Table of Contents</h3>
 
-            <ul>
+            {sections.length > 0 ? (
 
-                {sections.map((section) => (
+                <ul>
+                    {sections.map((section) => (
 
-                    <li key={section.id}>
+                        <li key={section.id}>
 
-                        <a href={`#${section.id}`}>
-                            {section.heading}
-                        </a>
+                            <a
+                                href={`#${section.id}`}
+                                onClick={(e) =>
+                                    handleClick(e, section.id)
+                                }
+                            >
+                                {section.heading}
+                            </a>
 
-                        {section.subsections && (
+                            {section.subsections.length > 0 && (
 
-                            <ul className="toc-submenu">
+                                <ul className="toc-submenu">
 
-                                {section.subsections.map((sub) => (
+                                    {section.subsections.map((sub) => (
 
-                                    <li key={sub.id}>
-                                        <a href={`#${sub.id}`}>
-                                            {sub.heading}
-                                        </a>
-                                    </li>
+                                        <li key={sub.id}>
 
-                                ))}
+                                            <a
+                                                href={`#${sub.id}`}
+                                                onClick={(e) =>
+                                                    handleClick(e, sub.id)
+                                                }
+                                            >
+                                                {sub.heading}
+                                            </a>
 
-                            </ul>
+                                        </li>
 
-                        )}
+                                    ))}
 
-                    </li>
+                                </ul>
 
-                ))}
+                            )}
 
-            </ul>
+                        </li>
+
+                    ))}
+                </ul>
+
+            ) : (
+
+                <p>No sections available.</p>
+
+            )}
 
         </div>
-
     );
-
 };
 
 
@@ -177,255 +342,546 @@ const TableOfContents = ({ sections }) => {
    RECENT POSTS SIDEBAR
 ========================================= */
 
-const RecentPosts = () => {
+const RecentPosts = ({
+    posts,
+    categories,
+    subcategories
+}) => {
 
     return (
-
         <div className="detail-sidebar-card recent-card">
 
             <h3>Recent Posts</h3>
 
             <div className="recent-post-list">
 
-                {recentPosts.map((post) => (
+                {posts.length > 0 ? (
 
-                    <Link
-                        to={`/blog/${post.slug}`}
-                        className="recent-post-item"
-                        key={post.id}
-                    >
+                    posts.map((post) => {
 
-                        <img
-                            src={post.image}
-                            alt={post.title}
-                            loading="lazy"
-                        />
+                        const postCategorySlug =
+                            getArticleCategorySlug(
+                                post,
+                                categories,
+                                subcategories
+                            );
 
-                        <span>{post.title}</span>
+                        const articleUrl = postCategorySlug
+                            ? `/${postCategorySlug}/${post.blog_url}`
+                            : `/blog/${post.blog_url}`;
 
-                    </Link>
+                        return (
 
-                ))}
+                            <Link
+                                to={articleUrl}
+                                className="recent-post-item"
+                                key={post.id}
+                            >
+
+                                {post.image && (
+
+                                    <img
+                                        src={getImageUrl(post.image)}
+                                        alt={
+                                            post.alt_tag ||
+                                            post.blog_heading
+                                        }
+                                        loading="lazy"
+                                    />
+
+                                )}
+
+                                <span>{post.blog_heading}</span>
+
+                            </Link>
+
+                        );
+                    })
+
+                ) : (
+
+                    <p>No recent posts available.</p>
+
+                )}
 
             </div>
 
         </div>
-
     );
-
 };
 
 
 /* =========================================
-   ARTICLE TABLE
+   ARTICLE CONTENT
 ========================================= */
 
-const BaggageTable = ({ rows }) => {
-
-    return (
-
-        <div className="detail-table-wrapper">
-
-            <table className="detail-baggage-table">
-
-                <thead>
-
-                    <tr>
-                        <th>Description</th>
-                        <th>Allowance</th>
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    {rows.map((row, index) => (
-
-                        <tr key={index}>
-
-                            <td>{row[0]}</td>
-
-                            <td>{row[1]}</td>
-
-                        </tr>
-
-                    ))}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    );
-
-};
-
-
-/* =========================================
-   ARTICLE SECTION
-========================================= */
-
-const ArticleSection = ({ section }) => {
-
-    return (
-
-        <section
-            className="detail-content-section"
-            id={section.id}
-        >
-
-            <h2>{section.heading}</h2>
-
-            {section.paragraphs?.map((paragraph, index) => (
-
-                <p key={index}>{paragraph}</p>
-
-            ))}
-
-
-            {/* Bullet List */}
-
-            {section.list && (
-
-                <ul className="detail-article-list">
-
-                    {section.list.map((item, index) => (
-
-                        <li key={index}>
-
-                            <strong>{item[0]}</strong>{" "}
-
-                            {item[1]}
-
-                        </li>
-
-                    ))}
-
-                </ul>
-
-            )}
-
-
-            {/* Nested Sections */}
-
-            {section.subsections?.map((subsection) => (
-
-                <section
-                    className="detail-subsection"
-                    id={subsection.id}
-                    key={subsection.id}
-                >
-
-                    <h3>{subsection.heading}</h3>
-
-                    {subsection.paragraphs?.map((paragraph, index) => (
-
-                        <p key={index}>{paragraph}</p>
-
-                    ))}
-
-                    {subsection.table && (
-
-                        <BaggageTable rows={subsection.table} />
-
-                    )}
-
-                </section>
-
-            ))}
-
-        </section>
-
-    );
-
-};
-
-
-/* =========================================
-   MAIN ARTICLE
-========================================= */
-
-const BlogArticle = ({ blog }) => {
+const BlogArticle = ({
+    blog,
+    articleRef,
+    onShare
+}) => {
 
     return (
 
         <article className="detail-article">
 
-            {/* Featured Image */}
+            {/* FEATURED IMAGE */}
 
-            <div className="detail-featured-image">
+            {blog.image && (
 
-                <img
-                    src={blog.image}
-                    alt={blog.title}
-                />
+                <div className="detail-featured-image">
 
-                <span className="detail-image-title">
-                    {blog.category}
-                </span>
+                    <img
+                        src={getImageUrl(blog.image)}
+                        alt={blog.alt_tag || blog.blog_heading}
+                    />
 
-            </div>
+                    <span className="detail-image-title">
+                        {blog.category_name || "Travel"}
+                    </span>
+
+                </div>
+
+            )}
 
 
-            {/* Article Meta */}
+            {/* ARTICLE META */}
 
             <div className="detail-meta">
 
-                <span>◷ {blog.readTime}</span>
+                {/* BOOK FLIGHT: OPENS CONTACT PAGE */}
 
-                <span>◉ {blog.category}</span>
+                <Link
+                    to="/contact"
+                    className="detail-pill-link"
+                >
+                    ✈ Book Flight
+                </Link>
 
-                <span className="detail-share">
+                {/* REQUEST A CALL: CLICK TO CALL */}
+
+                <a
+                    href="tel:+18444263868"
+                    className="detail-pill-link"
+                >
+                    ☎ Request a Call
+                </a>
+
+                {blog.published_at && (
+
+                    <span>
+                        {formatDate(blog.published_at)}
+                    </span>
+
+                )}
+
+                <button
+                    type="button"
+                    className="detail-share"
+                    onClick={onShare}
+                >
                     ♧ Share Article
-                </span>
+                </button>
 
             </div>
 
 
-            {/* Article Introduction */}
+            {/* DATABASE ARTICLE CONTENT */}
 
-            <div className="detail-article-content">
-
-                <p>
-                    Planning your trip is exciting, but understanding the
-                    airline's baggage rules is equally important. Knowing
-                    the baggage allowance in advance helps you prepare
-                    for a smooth and comfortable journey.
-                </p>
-
-                {blog.content.map((section) => (
-
-                    <ArticleSection
-                        section={section}
-                        key={section.id}
-                    />
-
-                ))}
-
-            </div>
+            <div
+                className="detail-article-content"
+                ref={articleRef}
+                dangerouslySetInnerHTML={{
+                    __html: blog.blog_description || ""
+                }}
+            />
 
         </article>
 
     );
-
 };
 
 
 /* =========================================
-   BLOG DETAIL PAGE
+   MAIN BLOG DETAIL PAGE
 ========================================= */
 
 const BlogDetail = () => {
 
     const { slug } = useParams();
 
-    const blog = blogDetails[slug];
+    const [blog, setBlog] = useState(null);
+
+    const [recentPosts, setRecentPosts] = useState([]);
+
+    const [categories, setCategories] = useState([]);
+
+    const [subcategories, setSubcategories] = useState([]);
+
+    const [sections, setSections] = useState([]);
+
+    const [loading, setLoading] = useState(true);
+
+    const [error, setError] = useState("");
+
+    const articleRef = useRef(null);
 
 
-    /* Blog Not Found */
+    /* =========================================
+       FETCH SINGLE BLOG FROM NODE API
+    ========================================= */
 
-    if (!blog) {
+    useEffect(() => {
+
+        const controller = new AbortController();
+
+        const fetchBlog = async () => {
+
+            try {
+
+                setLoading(true);
+                setError("");
+                setBlog(null);
+                setSections([]);
+
+                const response = await API.get(
+                    `/blogs/url/${encodeURIComponent(slug)}`,
+                    {
+                        signal: controller.signal
+                    }
+                );
+
+                console.log("BLOG DETAIL API:", response.data);
+
+                if (
+                    response.data?.success !== true ||
+                    !response.data?.blog
+                ) {
+                    throw new Error("Blog not found.");
+                }
+
+                setBlog(response.data.blog);
+
+            } catch (err) {
+
+                if (
+                    err.name === "CanceledError" ||
+                    err.code === "ERR_CANCELED"
+                ) {
+                    return;
+                }
+
+                console.error("BLOG DETAIL ERROR:", err);
+
+                setError(
+                    err.response?.data?.message ||
+                    err.message ||
+                    "Unable to load this blog."
+                );
+
+            } finally {
+
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
+
+            }
+
+        };
+
+
+        if (slug) {
+            fetchBlog();
+        }
+
+        return () => {
+            controller.abort();
+        };
+
+    }, [slug]);
+
+
+    /* =========================================
+       FETCH RECENT BLOGS, CATEGORIES
+       AND SUBCATEGORIES
+    ========================================= */
+
+    useEffect(() => {
+
+        const controller = new AbortController();
+
+        const fetchRecentBlogs = async () => {
+
+            try {
+
+                const [
+                    blogResponse,
+                    categoryResponse,
+                    subcategoryResponse
+                ] = await Promise.all([
+
+                    API.get("/blogs", {
+                        params: {
+                            language: "en"
+                        },
+                        signal: controller.signal
+                    }),
+
+                    API.get("/categories", {
+                        signal: controller.signal
+                    }),
+
+                    API.get("/subcategories", {
+                        signal: controller.signal
+                    })
+
+                ]);
+
+                if (controller.signal.aborted) return;
+
+                const allBlogs = getArrayFromResponse(
+                    blogResponse,
+                    "blogs"
+                );
+
+                const categoryRecords = getArrayFromResponse(
+                    categoryResponse,
+                    "categories"
+                );
+
+                const subcategoryRecords = getArrayFromResponse(
+                    subcategoryResponse,
+                    "subcategories"
+                );
+
+                setCategories(categoryRecords);
+                setSubcategories(subcategoryRecords);
+
+
+                /* FILTER PUBLISHED BLOGS */
+
+                const latestBlogs = allBlogs
+
+                    .filter((item) => {
+
+                        const value = item.is_draft;
+
+                        const isPublished =
+                            value === undefined ||
+                            value === null ||
+                            String(value).toLowerCase() === "0" ||
+                            String(value).toLowerCase() === "false" ||
+                            String(value).toLowerCase() === "published";
+
+                        return (
+                            isPublished &&
+                            String(item.id) !== String(blog?.id) &&
+                            item.blog_heading &&
+                            item.blog_url
+                        );
+
+                    })
+
+                    .sort((a, b) => {
+
+                        const dateA = new Date(
+                            a.published_at || a.created_at || 0
+                        ).getTime();
+
+                        const dateB = new Date(
+                            b.published_at || b.created_at || 0
+                        ).getTime();
+
+                        return dateB - dateA;
+
+                    })
+
+                    .slice(0, 5);
+
+                setRecentPosts(latestBlogs);
+
+            } catch (err) {
+
+                if (
+                    err.name !== "CanceledError" &&
+                    err.code !== "ERR_CANCELED"
+                ) {
+                    console.error("Recent Blogs Error:", err);
+                }
+
+            }
+
+        };
+
+
+        fetchRecentBlogs();
+
+        return () => {
+            controller.abort();
+        };
+
+    }, [blog?.id]);
+
+
+    /* =========================================
+       GET CURRENT ARTICLE URL SLUG
+
+       SUBCATEGORY FIRST
+       CATEGORY SECOND
+    ========================================= */
+
+    const categorySlug = useMemo(() => {
+
+        if (!blog) return "";
+
+        return getArticleCategorySlug(
+            blog,
+            categories,
+            subcategories
+        );
+
+    }, [blog, categories, subcategories]);
+
+
+    /* =========================================
+       ARTICLE URL
+    ========================================= */
+
+    const articleUrl = categorySlug
+        ? `/${categorySlug}/${slug}`
+        : `/blog/${slug}`;
+
+
+    /* =========================================
+       GENERATE TABLE OF CONTENTS
+       FROM DATABASE HTML
+    ========================================= */
+
+    useEffect(() => {
+
+        if (!blog || !articleRef.current) {
+            return;
+        }
+
+        const headings = articleRef.current.querySelectorAll(
+            "h2, h3"
+        );
+
+        const tocSections = [];
+
+        let currentSection = null;
+
+        headings.forEach((heading, index) => {
+
+            const headingText = heading.textContent.trim();
+
+            if (!headingText) {
+                return;
+            }
+
+            let headingId = heading.id;
+
+            if (!headingId) {
+
+                headingId = `article-section-${index + 1}`;
+
+                heading.id = headingId;
+
+            }
+
+            const headingData = {
+                id: headingId,
+                heading: headingText,
+                subsections: []
+            };
+
+            if (heading.tagName === "H2") {
+
+                currentSection = headingData;
+
+                tocSections.push(currentSection);
+
+            } else if (heading.tagName === "H3") {
+
+                if (currentSection) {
+
+                    currentSection.subsections.push(headingData);
+
+                } else {
+
+                    tocSections.push(headingData);
+
+                }
+
+            }
+
+        });
+
+        setSections(tocSections);
+
+    }, [blog]);
+
+
+    /* =========================================
+       SHARE ARTICLE
+    ========================================= */
+
+    const handleShare = async () => {
+
+        const shareData = {
+            title: blog?.blog_heading || "EnglishTraveller Blog",
+            url: `${window.location.origin}${articleUrl}`
+        };
+
+        try {
+
+            if (navigator.share) {
+
+                await navigator.share(shareData);
+
+            } else {
+
+                await navigator.clipboard.writeText(shareData.url);
+
+                alert("Blog link copied successfully!");
+
+            }
+
+        } catch (err) {
+
+            if (err.name !== "AbortError") {
+                console.error("Share Error:", err);
+            }
+
+        }
+
+    };
+
+
+    /* =========================================
+       LOADING
+    ========================================= */
+
+    if (loading) {
+
+        return (
+
+            <div className="detail-not-found">
+
+                <h2>Loading Blog...</h2>
+
+            </div>
+
+        );
+
+    }
+
+
+    /* =========================================
+       BLOG NOT FOUND
+    ========================================= */
+
+    if (error || !blog) {
 
         return (
 
@@ -434,7 +890,8 @@ const BlogDetail = () => {
                 <h2>Blog Not Found</h2>
 
                 <p>
-                    Sorry, the blog you are looking for is not available.
+                    {error ||
+                        "Sorry, the blog you are looking for is not available."}
                 </p>
 
                 <Link to="/blog">
@@ -448,75 +905,128 @@ const BlogDetail = () => {
     }
 
 
+    /* =========================================
+       BREADCRUMB LABEL
+
+       SUBCATEGORY FIRST
+       CATEGORY SECOND
+    ========================================= */
+
+    const blogSubcategoryId = String(
+        getBlogSubcategoryId(blog) ?? ""
+    );
+
+    const matchedSubcategory = blogSubcategoryId
+        ? subcategories.find(
+            (subcategory) =>
+                String(getSubcategoryId(subcategory) ?? "") ===
+                blogSubcategoryId
+        )
+        : null;
+
+    const blogCategoryId = String(
+        getBlogCategoryId(blog) ?? ""
+    );
+
+    const matchedCategory = blogCategoryId
+        ? categories.find(
+            (category) =>
+                String(getCategoryId(category) ?? "") ===
+                blogCategoryId
+        )
+        : null;
+
+    const breadcrumbLabel =
+        blog.subcategory_name ||
+        blog.subcategory?.name ||
+        blog.subcategory?.subcategory_name ||
+        getSubcategoryName(matchedSubcategory) ||
+        blog.category_name ||
+        blog.category?.name ||
+        blog.category?.category_name ||
+        getCategoryName(matchedCategory) ||
+        "Blog";
+
+
+    /* =========================================
+       BLOG DETAIL PAGE UI
+    ========================================= */
+
     return (
 
         <div className="blog-detail-page">
 
 
-            {/* =================================
-                BLOG HERO
-            ================================= */}
+            {/* BLOG HERO */}
 
             <section className="detail-hero">
 
                 <div className="detail-breadcrumb">
 
-                    <Link to="/">Home</Link>
+                    <Link to="/">
+                        Home
+                    </Link>
 
                     <span>&gt;</span>
 
-                    <Link to="/blog">Blog</Link>
+                    <Link to={categorySlug ? `/${categorySlug}` : "/blog"}>
+                        {breadcrumbLabel}
+                    </Link>
 
                     <span>&gt;</span>
 
-                    <span>{blog.title}</span>
+                    <span>{blog.blog_heading}</span>
 
                 </div>
 
 
                 <div className="detail-title-card">
 
-                    <h1>{blog.title}</h1>
+                    <h1>
+                        {blog.blog_heading}
+                    </h1>
 
                 </div>
 
             </section>
 
 
-            {/* =================================
-                BLOG DETAIL CONTENT
-            ================================= */}
+            {/* BLOG DETAIL CONTENT */}
 
             <main className="detail-main-container">
 
 
-                {/* Main Article */}
+                {/* MAIN ARTICLE */}
 
-                <BlogArticle blog={blog} />
+                <BlogArticle
+                    blog={blog}
+                    articleRef={articleRef}
+                    onShare={handleShare}
+                />
 
 
-                {/* Sidebar */}
-<aside className="detail-sidebar">
+                {/* SIDEBAR */}
 
-    {/* Table of Contents */}
-    <div className="detail-sidebar-card toc-card">
-        <h3>Table of Contents</h3>
+                <aside className="detail-sidebar">
 
-        <ul>
-            {/* Your existing TOC links and nested lists */}
-        </ul>
-    </div>
 
-    {/* Recent Posts */}
-    <div className="detail-sidebar-card recent-posts-card">
-        <h3>Recent Posts</h3>
+                    {/* TABLE OF CONTENTS */}
 
-        <div className="recent-post-list">
-            {/* Your existing recent post items */}
-        </div>
-    </div>
+                    <TableOfContents
+                        sections={sections}
+                    />
 
-</aside>
+
+                    {/* RECENT POSTS */}
+
+                    <RecentPosts
+                        posts={recentPosts}
+                        categories={categories}
+                        subcategories={subcategories}
+                    />
+
+
+                </aside>
 
 
             </main>

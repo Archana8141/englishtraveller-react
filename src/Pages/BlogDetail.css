@@ -1,16 +1,17 @@
-
 /* =========================================
    BLOG DETAIL PAGE
 ========================================= */
 
 .blog-detail-page {
     --detail-brown: #563725;
-    --detail-dark-brown: #5c2f19;
+    --detail-dark-brown: #8a3512;
     --detail-orange: #963819;
     --detail-gold: #d5a45f;
     --detail-border: #aab9c7;
     --sidebar-bg: #f8faff;
     --sidebar-line: #c5cbd1;
+    --cream: #fcf6f0;
+    --cream-border: #ead9c8;
 
     width: 100%;
     min-height: 100vh;
@@ -39,7 +40,6 @@
     height: 203px;
     background: var(--detail-brown);
     position: relative;
-
     display: flex;
     justify-content: center;
     align-items: center;
@@ -51,15 +51,13 @@
     left: 0;
     width: 100%;
     padding: 0 15px;
-
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 5px;
-
+    gap: 6px;
     color: #ffffff;
-    font-size: 16px;
+    font-size: 14px;
     text-align: center;
 }
 
@@ -76,6 +74,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    max-width: 100%;
 }
 
 /* =========================================
@@ -84,19 +83,16 @@
 
 .detail-title-card {
     position: absolute;
-    bottom: -23px;
+    bottom: -38px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 2;
-
     width: min(700px, calc(100% - 40px));
-    min-height: 55px;
-    padding: 10px 20px;
-
+    min-height: 70px;
+    padding: 12px 22px;
     background: #ffffff;
-    border-radius: 5px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
-
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -106,8 +102,8 @@
 .detail-title-card h1 {
     margin: 0;
     color: var(--detail-dark-brown);
-    font-size: 25px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 700;
     line-height: 1.4;
 }
 
@@ -118,8 +114,7 @@
 .detail-main-container {
     width: calc(100% - 40px);
     max-width: 1200px;
-    margin: 34px auto 40px;
-
+    margin: 56px auto 40px;
     display: grid;
     grid-template-columns: minmax(0, 2.65fr) minmax(0, 1fr);
     gap: 14px;
@@ -134,20 +129,16 @@
     min-width: 0;
     background: #ffffff;
     border: 1px solid var(--detail-border);
-    border-radius: 7px;
+    border-radius: 8px;
     padding: 10px;
 }
-
-/* =========================================
-   FEATURED IMAGE
-========================================= */
 
 .detail-featured-image {
     position: relative;
     width: 100%;
     aspect-ratio: 1.8 / 1;
     overflow: hidden;
-    border-radius: 5px;
+    border-radius: 6px;
     background: #e7edf0;
 }
 
@@ -184,129 +175,208 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 7px;
-    padding: 9px 0;
-    border-bottom: 1px solid #eadfd6;
+    padding: 10px 0;
+    border-bottom: 1px solid #e3d6ca;
 }
 
-.detail-meta span {
+.detail-meta span,
+.detail-meta .detail-pill-link,
+.detail-meta .detail-share {
     display: inline-flex;
     align-items: center;
-    padding: 5px 9px;
+    padding: 5px 11px;
     border: 1px solid var(--detail-gold);
     border-radius: 20px;
     color: #754421;
     background: #ffffff;
-    font-size: 14px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.3;
 }
 
 .detail-meta .detail-share {
     margin-left: auto;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.detail-meta .detail-share:hover,
+.detail-meta .detail-pill-link:hover {
+    background: #fcf1e3;
+    color: var(--detail-orange);
+}
+
+.detail-meta .detail-pill-link {
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease;
 }
 
 /* =========================================
-   ARTICLE CONTENT
+   ARTICLE CONTENT (RAW DATABASE HTML)
 ========================================= */
 
 .detail-article-content {
     padding-top: 8px;
+    color: #212529;
+    overflow-wrap: anywhere;
 }
 
 .detail-article-content p {
-    margin: 8px 0;
+    margin: 9px 0;
     color: #212529;
     font-size: 15px;
     line-height: 1.8;
 }
 
-.detail-content-section {
-    scroll-margin-top: 110px;
+.detail-article-content th p {
+    margin: 9px 0;
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.8;
 }
 
-.detail-content-section h2 {
-    margin: 17px 0 7px;
+.detail-article-content h1,
+.detail-article-content h2 {
+    margin: 22px 0 8px;
     color: var(--detail-orange);
-    font-size: 17px;
+    font-size: 19px;
     font-weight: 700;
     line-height: 1.4;
     scroll-margin-top: 110px;
 }
 
-.detail-subsection {
+.detail-article-content h3 {
+    margin: 16px 0 7px;
+    color: var(--detail-orange);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
     scroll-margin-top: 110px;
 }
 
-.detail-subsection h3 {
-    margin: 13px 0 7px;
-    color: var(--detail-orange);
+.detail-article-content h4 {
+    margin: 14px 0 6px;
+    color: #754421;
     font-size: 14px;
     font-weight: 700;
 }
 
-/* =========================================
-   ARTICLE BULLET LIST
-========================================= */
-
-.detail-article-list {
-    padding-left: 20px;
-    margin: 8px 0;
+.detail-article-content strong,
+.detail-article-content b {
+    color: #333333;
+    font-weight: 700;
 }
 
-.detail-article-list li {
+.detail-article-content a {
+    color: var(--detail-orange);
+    text-decoration: underline;
+}
+
+.detail-article-content a:hover {
+    color: #5c2f19;
+}
+
+.detail-article-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.detail-article-content ul,
+.detail-article-content ol {
+    margin: 9px 0;
+    padding-left: 22px;
+}
+
+.detail-article-content li {
+    margin-bottom: 6px;
     padding-left: 2px;
-    margin-bottom: 4px;
-    color: #555555;
-    font-size: 11px;
-    line-height: 1.7;
+    color: #212529;
+    font-size: 15px;
+    line-height: 1.75;
 }
 
-.detail-article-list li::marker {
+.detail-article-content li::marker {
     color: var(--detail-orange);
 }
 
-.detail-article-list strong {
-    color: #444444;
+.detail-article-content blockquote {
+    margin: 12px 0;
+    padding: 8px 14px;
+    background: var(--cream);
+    border-left: 3px solid var(--detail-gold);
+    border-radius: 0 5px 5px 0;
 }
 
-/* =========================================
-   BAGGAGE TABLE
-========================================= */
+.detail-article-content blockquote p {
+    margin: 4px 0;
+}
+
+/* ---- Table inside article ---- */
+
+.detail-article-content table {
+    width: 100%;
+    margin: 14px 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border: 1px solid var(--cream-border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(86, 55, 37, 0.12);
+    font-size: 13px;
+    text-align: left;
+}
+
+.detail-article-content th {
+    padding: 12px 12px;
+    background: var(--detail-brown);
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    border: none;
+}
+
+.detail-article-content td {
+    padding: 11px 12px;
+    color: #444444;
+    border-bottom: 1px solid var(--cream-border);
+    line-height: 1.6;
+    vertical-align: top;
+}
+
+.detail-article-content td:first-child {
+    font-weight: 700;
+    color: #333333;
+}
+
+.detail-article-content tbody tr:nth-child(even) td,
+.detail-article-content table tr:nth-child(even) td {
+    background: var(--cream);
+}
+
+.detail-article-content tr:last-child td {
+    border-bottom: none;
+}
+
+/* Legacy class names kept for compatibility */
+
+.detail-content-section,
+.detail-subsection {
+    scroll-margin-top: 110px;
+}
+
+.detail-article-list {
+    padding-left: 22px;
+    margin: 9px 0;
+}
 
 .detail-table-wrapper {
     width: 100%;
     margin: 12px 0;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    border: 1px solid #e6d8cb;
-    border-radius: 5px;
-}
-
-.detail-baggage-table {
-    width: 100%;
-    min-width: 380px;
-    border-collapse: collapse;
-    font-size: 11px;
-    text-align: left;
-}
-
-.detail-baggage-table th {
-    padding: 11px 10px;
-    color: #ffffff;
-    background: var(--detail-brown);
-    font-weight: 600;
-}
-
-.detail-baggage-table td {
-    padding: 10px;
-    color: #555555;
-    border-bottom: 1px solid #e9ded5;
-}
-
-.detail-baggage-table tbody tr:nth-child(even) {
-    background: #fcf6f0;
-}
-
-.detail-baggage-table tbody tr:last-child td {
-    border-bottom: none;
 }
 
 /* =========================================
@@ -319,6 +389,28 @@
     flex-direction: column;
     align-items: stretch;
     gap: 14px;
+
+    position: sticky;
+    top: 110px;
+    align-self: start;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #c49a70 transparent;
+}
+
+.detail-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.detail-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.detail-sidebar::-webkit-scrollbar-thumb {
+    background: #c49a70;
+    border-radius: 10px;
 }
 
 .detail-sidebar-card {
@@ -327,8 +419,17 @@
     padding: 10px;
     background: var(--sidebar-bg);
     border: 1px solid var(--detail-border);
-    border-radius: 6px;
+    border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.detail-sidebar-card h3 {
+    margin: 0 0 5px;
+    padding: 0 0 9px;
+    color: #27014b;
+    font-size: 18px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--detail-border);
 }
 
 /* =========================================
@@ -336,24 +437,18 @@
 ========================================= */
 
 .toc-card {
-    position: sticky;
-    top: 110px;
-    z-index: 10;
-
-    max-height: calc(100vh - 130px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-
-    padding: 10px;
-    background: var(--sidebar-bg);
-    border: 1px solid var(--detail-border);
-    border-radius: 6px;
-
-    scrollbar-width: thin;
-    scrollbar-color: #c49a70 var(--sidebar-bg);
+    position: relative;
+    top: auto;
+    z-index: 1;
+    max-height: none;
+    overflow: visible;
 }
 
-/* TOC Scrollbar */
+.recent-card,
+.recent-posts-card {
+    position: relative;
+    z-index: 1;
+}
 
 .toc-card::-webkit-scrollbar {
     width: 4px;
@@ -368,21 +463,6 @@
     border-radius: 10px;
 }
 
-/* TOC Heading */
-
-.toc-card h3 {
-    margin: 0 0 5px;
-    padding: 0 0 9px;
-
-      color: #27014b;
-    font-size: 18px;
-    font-weight: 700;
-
-    border-bottom: 1px solid #aab9c7;
-}
-
-/* TOC Main List */
-
 .toc-card ul {
     list-style: none;
     margin: 0;
@@ -393,9 +473,8 @@
     margin: 0;
     padding: 8px 0;
     border-bottom: 1px solid var(--sidebar-line);
-
-    color: #444444;
-    font-size: 10px;
+    color: #333333;
+    font-size: 11px;
     line-height: 1.5;
 }
 
@@ -403,23 +482,18 @@
     border-bottom: none;
 }
 
-/* TOC Links */
-
 .toc-card a {
     display: block;
-    color: #444444;
-    font-size: 10px;
-    font-weight: 400;
+    color: #333333;
+    font-size: 11px;
+    font-weight: 600;
     line-height: 1.5;
-    text-decoration: none;
     transition: color 0.25s ease;
 }
 
 .toc-card a:hover {
     color: #a34b25;
 }
-
-/* Nested TOC */
 
 .toc-card .toc-submenu {
     margin: 5px 0 0 !important;
@@ -440,46 +514,33 @@
 .toc-card .toc-submenu a {
     color: #754421;
     font-size: 10px;
+    font-weight: 400;
 }
 
 .toc-card .toc-submenu a:hover {
     color: #a34b25;
 }
 
+.toc-card p {
+    margin: 8px 0 0;
+    font-size: 11px;
+    color: #666666;
+}
+
 /* =========================================
-   RECENT POSTS
+   RECENT POSTS  (supports both class names)
 ========================================= */
 
+.recent-card,
 .recent-posts-card {
     position: relative;
-    background: var(--sidebar-bg);
-    border: 1px solid var(--detail-border);
-    border-radius: 6px;
-    padding: 10px;
 }
-
-/* Recent Posts Heading */
-
-.recent-posts-card h3 {
-    margin: 0 0 5px;
-    padding: 0 0 9px;
-
-       color: #27014b;
-    font-size: 18px;
-    font-weight: 600;
-
-    border-bottom: 1px solid #aab9c7;
-}
-
-/* Recent Posts List */
 
 .recent-post-list {
     display: flex;
     flex-direction: column;
     width: 100%;
 }
-
-/* Individual Post */
 
 .recent-post-item {
     display: flex;
@@ -488,13 +549,9 @@
     min-width: 0;
     gap: 8px;
     padding: 9px 0;
-
     border-bottom: 1px solid var(--sidebar-line);
-
     background: transparent;
     color: #444444;
-    text-decoration: none;
-
     transition: color 0.25s ease;
 }
 
@@ -502,35 +559,25 @@
     border-bottom: none;
 }
 
-/* Post Thumbnail */
-
 .recent-post-item img {
     width: 55px;
     height: 42px;
     flex: 0 0 55px;
-
     object-fit: cover;
     border-radius: 3px;
-
     transition: transform 0.3s ease;
 }
-
-/* Post Title */
 
 .recent-post-item span {
     display: block;
     flex: 1;
     min-width: 0;
-
-    color: #444444;
-    font-size: 9px;
+    color: #333333;
+    font-size: 10px;
     font-weight: 400;
     line-height: 1.5;
-
     transition: color 0.25s ease;
 }
-
-/* Recent Posts Hover */
 
 .recent-post-item:hover span {
     color: #a34b25;
@@ -538,6 +585,13 @@
 
 .recent-post-item:hover img {
     transform: scale(1.04);
+}
+
+.recent-card p,
+.recent-posts-card p {
+    margin: 8px 0 0;
+    font-size: 11px;
+    color: #666666;
 }
 
 /* =========================================
@@ -570,48 +624,38 @@
 @media (max-width: 991px) {
 
     .detail-main-container {
-        width: calc(100% - 40px);
         grid-template-columns: minmax(0, 2.4fr) minmax(180px, 1fr);
         gap: 12px;
     }
 
-    .detail-article {
-        padding: 9px;
-    }
-
     .detail-title-card h1 {
-        font-size: 21px;
+        font-size: 20px;
     }
 
-    .detail-article-content p {
-        font-size: 13px;
+    .detail-article-content p,
+    .detail-article-content li {
+        font-size: 14px;
     }
 
-    .detail-content-section h2 {
-        font-size: 16px;
+    .detail-article-content h2 {
+        font-size: 17px;
     }
 
-    .detail-sidebar-card {
-        padding: 9px;
+    .detail-article-content h3 {
+        font-size: 15px;
     }
 
-    .toc-card {
-        top: 100px;
-        max-height: calc(100vh - 120px);
+    .detail-article-content table {
+        font-size: 12px;
     }
 
-    .toc-card h3,
-    .recent-posts-card h3 {
-        font-size: 11px;
+    .detail-sidebar-card h3 {
+        font-size: 14px;
     }
 
     .toc-card > ul > li,
     .toc-card a {
-        font-size: 9px;
-    }
-
-    .recent-post-item {
-        gap: 6px;
+        font-size: 10px;
     }
 
     .recent-post-item img {
@@ -621,7 +665,7 @@
     }
 
     .recent-post-item span {
-        font-size: 8px;
+        font-size: 9px;
     }
 }
 
@@ -630,8 +674,6 @@
 ========================================= */
 
 @media (max-width: 767px) {
-
-    /* Hero */
 
     .detail-hero {
         height: 150px;
@@ -645,152 +687,87 @@
     }
 
     .detail-title-card {
-        bottom: -25px;
+        bottom: -32px;
         width: calc(100% - 30px);
-        min-height: 55px;
+        min-height: 60px;
         padding: 10px 14px;
     }
 
     .detail-title-card h1 {
-        font-size: 17px;
+        font-size: 16px;
     }
-
-    /* Main Layout */
 
     .detail-main-container {
         width: calc(100% - 30px);
-        margin: 40px auto 30px;
-
+        margin: 50px auto 30px;
         display: flex;
         flex-direction: column;
         gap: 18px;
     }
 
-    /* Article */
-
     .detail-article {
         width: 100%;
-        padding: 10px;
     }
 
     .detail-featured-image {
         aspect-ratio: 16 / 9;
     }
 
-    .detail-image-title {
-        top: 7px;
-        left: 7px;
-        font-size: 10px;
-        padding: 4px 7px;
+    .detail-meta span,
+    .detail-meta .detail-pill-link,
+    .detail-meta .detail-share {
+        font-size: 11px;
+        padding: 5px 9px;
     }
 
-    /* Meta */
-
-    .detail-meta {
-        gap: 6px;
-        padding: 8px 0;
-    }
-
-    .detail-meta span {
-        font-size: 10px;
-        padding: 5px 8px;
-    }
-
-    /* Article Text */
-
-    .detail-article-content {
-        padding-top: 10px;
-    }
-
-    .detail-article-content p {
-        margin: 9px 0;
+    .detail-article-content p,
+    .detail-article-content li {
         font-size: 13px;
         line-height: 1.8;
     }
 
-    .detail-content-section {
-        scroll-margin-top: 85px;
+    .detail-article-content h2 {
+        margin: 18px 0 8px;
+        font-size: 16px;
     }
 
-    .detail-content-section h2 {
-        margin: 16px 0 8px;
-        font-size: 17px;
-        line-height: 1.5;
+    .detail-article-content h3 {
+        font-size: 14px;
     }
 
-    .detail-subsection h3 {
-        margin: 12px 0 7px;
-        font-size: 15px;
-    }
-
-    .detail-article-list {
-        padding-left: 20px;
-        margin: 9px 0;
-    }
-
-    .detail-article-list li {
-        font-size: 12px;
-        line-height: 1.8;
-        margin-bottom: 5px;
-    }
-
-    /* Table */
-
-    .detail-table-wrapper {
-        width: 100%;
+    .detail-article-content table {
+        display: block;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
+        font-size: 12px;
     }
 
-    .detail-baggage-table {
-        min-width: 380px;
-        font-size: 11px;
-    }
-
-    .detail-baggage-table th,
-    .detail-baggage-table td {
+    .detail-article-content th,
+    .detail-article-content td {
         padding: 9px;
+        min-width: 130px;
     }
-
-    /* Sidebar */
 
     .detail-sidebar {
         width: 100%;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
         gap: 15px;
-    }
-
-    /* TOC mobile: normal position */
-
-    .toc-card {
-        position: relative;
-        top: auto;
+        position: static;
         max-height: none;
         overflow: visible;
-        z-index: 1;
     }
 
-    .detail-sidebar-card,
-    .toc-card,
-    .recent-posts-card {
-        width: 100%;
+    .toc-card {
+        display: none;
+    }
+
+    .detail-sidebar-card {
         padding: 13px;
     }
 
-    .detail-sidebar-card h3,
-    .toc-card h3,
-    .recent-posts-card h3 {
+    .detail-sidebar-card h3 {
         font-size: 15px;
         margin-bottom: 10px;
         padding-bottom: 9px;
-    }
-
-    /* TOC */
-
-    .toc-card ul {
-        padding-left: 0;
     }
 
     .toc-card > ul > li {
@@ -811,8 +788,6 @@
     .toc-card .toc-submenu a {
         font-size: 11px;
     }
-
-    /* Recent Posts */
 
     .recent-post-item {
         gap: 12px;
@@ -847,19 +822,19 @@
     }
 
     .detail-title-card {
-        bottom: -23px;
+        bottom: -30px;
         width: calc(100% - 25px);
-        min-height: 48px;
+        min-height: 54px;
         padding: 8px 10px;
     }
 
     .detail-title-card h1 {
-        font-size: 15px;
+        font-size: 14px;
     }
 
     .detail-main-container {
         width: calc(100% - 24px);
-        margin-top: 38px;
+        margin-top: 46px;
         margin-bottom: 25px;
         gap: 15px;
     }
@@ -868,69 +843,35 @@
         padding: 8px;
     }
 
-    .detail-featured-image {
-        aspect-ratio: 16 / 9;
+    .detail-meta span,
+    .detail-meta .detail-pill-link,
+    .detail-meta .detail-share {
+        font-size: 10px;
+        padding: 4px 8px;
     }
 
-    .detail-image-title {
-        font-size: 9px;
-        padding: 4px 6px;
-    }
-
-    .detail-meta {
-        gap: 5px;
-    }
-
-    .detail-meta span {
-        font-size: 9px;
-        padding: 4px 7px;
-    }
-
-    .detail-article-content p {
+    .detail-article-content p,
+    .detail-article-content li {
         font-size: 12px;
-        line-height: 1.8;
     }
 
-    .detail-content-section h2 {
+    .detail-article-content h2 {
         font-size: 15px;
     }
 
-    .detail-subsection h3 {
-        font-size: 14px;
+    .detail-article-content h3 {
+        font-size: 13px;
     }
 
-    .detail-article-list li {
-        font-size: 11px;
-    }
-
-    .detail-baggage-table {
-        min-width: 350px;
-        font-size: 10px;
-    }
-
-    .detail-baggage-table th,
-    .detail-baggage-table td {
-        padding: 8px 6px;
-    }
-
-    /* Sidebar */
-
-    .detail-sidebar-card,
-    .toc-card,
-    .recent-posts-card {
+    .detail-sidebar-card {
         padding: 11px;
     }
 
-    .toc-card h3,
-    .recent-posts-card h3 {
+    .detail-sidebar-card h3 {
         font-size: 14px;
     }
 
-    .toc-card > ul > li {
-        padding: 9px 0;
-        font-size: 11px;
-    }
-
+    .toc-card > ul > li,
     .toc-card a {
         font-size: 11px;
     }
@@ -969,26 +910,17 @@
         padding: 7px;
     }
 
-    .detail-article-content p {
+    .detail-article-content p,
+    .detail-article-content li {
         font-size: 11px;
     }
 
-    .detail-content-section h2 {
+    .detail-article-content h2 {
         font-size: 14px;
     }
 
-    .detail-article-list li {
-        font-size: 10px;
-    }
-
-    .detail-sidebar-card,
-    .toc-card,
-    .recent-posts-card {
+    .detail-sidebar-card {
         padding: 9px;
-    }
-
-    .toc-card li {
-        font-size: 10px;
     }
 
     .recent-post-item img {

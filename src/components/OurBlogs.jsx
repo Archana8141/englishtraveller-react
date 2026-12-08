@@ -1,50 +1,169 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
+import API from "../api/axios";
 import "./OurBlogs.css";
 
-const blogs = [
-    {
-        id: 1,
-        image: "/images/blogs/best-places-new-year.webp",
-        imageAlt: "Best places to travel for New Year",
-        title: "Best Places To Travel For New Year: Explore Unforgettable Destinations In USA",
-        link: "#",
-    },
-    {
-        id: 2,
-        image: "/images/blogs/united-premier-1k.webp",
-        imageAlt: "United Airlines Premier 1K",
-        title: "United Airlines Premier 1K: Benefits, Status Levels & How to Qualify",
-        link: "#",
-    },
-    {
-        id: 3,
-        image: "/images/blogs/hairspray-airplane.webp",
-        imageAlt: "Can you take hairspray on the airplane",
-        title: "Can You Take Hairspray On The Airplane: All the Rules Explained for 2026",
-        link: "#",
-    },
-    {
-        id: 4,
-        image: "/images/blogs/american-airlines-lost-found.webp",
-        imageAlt: "American Airlines lost and found",
-        title: "American Airlines Lost & Found: How to Report and Recover Lost Items",
-        link: "#",
-    },
-    {
-        id: 5,
-        image: "/images/blogs/alaska-airlines-boarding-pass.webp",
-        imageAlt: "Alaska Airlines boarding pass",
-        title: "How to Get, Download, and Use Alaska Airlines Boarding Pass",
-        link: "#",
-    },
-];
+/* =========================================
+   GET BLOG IMAGE URL
+========================================= */
+
+const getImageUrl = (image) => {
+    if (!image) return "";
+
+    if (/^https?:\/\//i.test(image)) {
+        return image;
+    }
+
+    const baseURL = API.defaults.baseURL || "";
+    const backendUrl = baseURL.replace(/\/api\/?$/, "");
+
+    const imagePath = image.replace(/^\/+/, "");
+
+    const encodedImagePath = imagePath
+        .split("/")
+        .map((part) => encodeURIComponent(part))
+        .join("/");
+
+    return `${backendUrl}/${encodedImagePath}`;
+};
+
+/* =========================================
+   FORMAT DATE
+========================================= */
+
+const getPublishedDate = (blog) => {
+    const date = blog.published_at || blog.created_at;
+
+    if (!date) return 0;
+
+    const timestamp = new Date(date).getTime();
+
+    return Number.isNaN(timestamp) ? 0 : timestamp;
+};
+
+/* =========================================
+   OUR BLOGS COMPONENT
+========================================= */
 
 function OurBlogs() {
+
+    const [blogs, setBlogs] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    /* =========================================
+       FETCH BLOGS FROM DATABASE
+    ========================================= */
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        const fetchBlogs = async () => {
+            try {
+                setLoading(true);
+                setError("");
+
+                const response = await API.get("/blogs", {
+                    params: {
+                        language: "en"
+                    },
+                    signal: controller.signal
+                });
+
+                if (response.data?.success !== true) {
+                    throw new Error(
+                        response.data?.message ||
+                        "Unable to fetch blogs."
+                    );
+                }
+
+                const blogRecords = response.data.blogs;
+
+                if (!Array.isArray(blogRecords)) {
+                    throw new Error("Invalid blog data received.");
+                }
+
+                /* ONLY PUBLISHED BLOGS */
+
+                const publishedBlogs = blogRecords.filter((blog) => {
+
+                    const isPublished =
+                        blog.is_draft === undefined ||
+                        blog.is_draft === null ||
+                        String(blog.is_draft) === "0";
+
+                    return (
+                        isPublished &&
+                        blog.blog_heading &&
+                        blog.blog_url
+                    );
+                });
+
+                /* SORT LATEST BLOGS FIRST */
+
+                const sortedBlogs = [...publishedBlogs].sort(
+                    (a, b) => getPublishedDate(b) - getPublishedDate(a)
+                );
+
+                /* DISPLAY LATEST FIVE BLOGS */
+
+                const latestBlogs = sortedBlogs.slice(0, 5);
+
+                if (!controller.signal.aborted) {
+                    setBlogs(latestBlogs);
+                }
+
+            } catch (err) {
+
+                if (
+                    err.name === "CanceledError" ||
+                    err.code === "ERR_CANCELED" ||
+                    err.name === "AbortError"
+                ) {
+                    return;
+                }
+
+                console.error("OUR BLOGS API ERROR:", err);
+
+                if (!controller.signal.aborted) {
+                    setError(
+                        err.response?.data?.message ||
+                        err.message ||
+                        "Unable to load blogs."
+                    );
+
+                    setBlogs([]);
+                }
+
+            } finally {
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        fetchBlogs();
+
+        return () => controller.abort();
+
+    }, []);
+
+    /* =========================================
+       RENDER
+    ========================================= */
+
     return (
         <section className="our-blogs-section">
+
+            {/* HEADING */}
+
             <div className="our-blogs-heading">
-                <span className="our-blogs-subtitle">Explore blogs</span>
+
+                <span className="our-blogs-subtitle">
+                    Explore blogs
+                </span>
 
                 <h2>Our Blogs</h2>
 
@@ -56,41 +175,113 @@ function OurBlogs() {
                     <br className="desktop-break" />
                     our blogs. Know the various flight options to book the best.
                 </p>
+
             </div>
 
-            <div className="our-blogs-grid">
-                {blogs.map((blog) => (
-                    <article className="our-blog-card" key={blog.id}>
-                        <a
-                            href={blog.link}
-                            className="our-blog-image-link"
-                            aria-label={blog.imageAlt}
+            {/* BLOG GRID */}
+
+            {loading ? (
+
+                <div className="our-blogs-message">
+                    <p>Loading blogs...</p>
+                </div>
+
+            ) : error ? (
+
+                <div className="our-blogs-message">
+                    <p>{error}</p>
+                </div>
+
+            ) : blogs.length > 0 ? (
+
+                <div className="our-blogs-grid">
+
+                    {blogs.map((blog) => (
+
+                        <article
+                            className="our-blog-card"
+                            key={blog.id}
                         >
-                            <img
-                                src={blog.image}
-                                alt={blog.imageAlt}
-                                className="our-blog-image"
-                                loading="lazy"
-                            />
-                        </a>
 
-                        <div className="our-blog-content">
-                            <h3>{blog.title}</h3>
+                            {/* BLOG IMAGE */}
 
-                            <a href={blog.link} className="our-blog-read-more">
-                                Read more
-                                <span className="read-more-icon">↗</span>
-                            </a>
-                        </div>
-                    </article>
-                ))}
-            </div>
+                            <Link
+                                to={`/blog/${blog.blog_url}`}
+                                className="our-blog-image-link"
+                                aria-label={blog.blog_heading}
+                            >
 
-            <div className="our-blogs-view-all">
-                <a href="#">
-                    View all <span>↗</span>
-                </a>
-            </div>
+                                {blog.image ? (
+
+                                    <img
+                                        src={getImageUrl(blog.image)}
+                                        alt={
+                                            blog.alt_tag ||
+                                            blog.blog_heading
+                                        }
+                                        className="our-blog-image"
+                                        loading="lazy"
+                                        onError={(e) => {
+                                            e.currentTarget.style.display =
+                                                "none";
+                                        }}
+                                    />
+
+                                ) : null}
+
+                            </Link>
+
+                            {/* BLOG CONTENT */}
+
+                            <div className="our-blog-content">
+
+                                <h3>
+                                    <Link to={`/blog/${blog.blog_url}`}>
+                                        {blog.blog_heading}
+                                    </Link>
+                                </h3>
+
+                                <Link
+                                    to={`/blog/${blog.blog_url}`}
+                                    className="our-blog-read-more"
+                                >
+                                    Read more
+
+                                    <span className="read-more-icon">
+                                        ↗
+                                    </span>
+                                </Link>
+
+                            </div>
+
+                        </article>
+
+                    ))}
+
+                </div>
+
+            ) : (
+
+                <div className="our-blogs-message">
+                    <p>No blogs available at the moment.</p>
+                </div>
+
+            )}
+
+            {/* VIEW ALL */}
+
+            {!loading && !error && blogs.length > 0 && (
+
+                <div className="our-blogs-view-all">
+
+                    <Link to="/blog">
+                        View all <span>↗</span>
+                    </Link>
+
+                </div>
+
+            )}
+
         </section>
     );
 }
